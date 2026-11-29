@@ -373,16 +373,17 @@ function demoMailPreview(url){
   const q=url.split('?')[1]||'';const pr=new URLSearchParams(q);
   const to=decodeURIComponent((url.split('?')[0]||'').replace('mailto:',''));
   demoModal('<div style="font-family:\'Archivo\';font-weight:800;font-size:17px;color:var(--navy)">Demo: this email would open in the family\'s mail app</div>'
-    +'<div style="color:var(--ink2);font-size:12.5px;margin:4px 0 12px">Members get the coach\'s real address. In the demo it\'s masked.</div>'
+    +'<div style="color:var(--ink2);font-size:12.5px;margin:4px 0 12px">This coach\'s address comes from a licensed contact list, so it can\'t be published in the public demo. Members see the real address.</div>'
     +'<div><b>To:</b> '+esc(to)+'</div>'+(pr.get('subject')?'<div><b>Subject:</b> '+esc(pr.get('subject'))+'</div>':'')
     +(pr.get('body')?'<div style="white-space:pre-wrap;background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px">'+esc(pr.get('body'))+'</div>':''));
 }
 document.addEventListener('click',(e)=>{
   if(DEMO){
+    // real school-site emails work normally; only masked (licensed-list) ones get the preview
     const ml=e.target.closest('a[href^="mailto:"]');
-    if(ml){e.preventDefault();demoMailPreview(ml.getAttribute('href'));return;}
+    if(ml&&ml.getAttribute('href').includes('\u2022')){e.preventDefault();demoMailPreview(ml.getAttribute('href'));return;}
     const dm=e.target.closest('[data-mail]');
-    if(dm){const d=OSF.DATA.find(x=>x.id==dm.dataset.mail);if(d)demoMailPreview(coachEmail(d,dm.dataset.coach,dm.dataset.eml));return;}
+    if(dm&&String(dm.dataset.eml||'').includes('\u2022')){const d=OSF.DATA.find(x=>x.id==dm.dataset.mail);if(d)demoMailPreview(coachEmail(d,dm.dataset.coach,dm.dataset.eml));return;}
   }
   const mb=e.target.closest('[data-mail]');
   if(mb){const d=OSF.DATA.find(x=>x.id==mb.dataset.mail);
@@ -1385,7 +1386,7 @@ async function enterDemo(){
   hideLoading();
   const bar=document.createElement('div');
   bar.style.cssText='background:var(--gold);color:#1b1404;font-size:13.5px;line-height:1.45;padding:9px 16px;text-align:center';
-  bar.innerHTML='<b>Demo mode.</b> Sample player John Smith (fictional). His list is open below; Find schools ranks all 1,071 programs for him. Edit anything in step 1 and the board rebuilds. Coach emails are masked and nothing is saved.';
+  bar.innerHTML='<b>Demo mode.</b> Sample player John Smith (fictional). His list is open below; Find schools ranks all 1,071 programs for him. Edit anything in step 1 and the board rebuilds. Coach emails posted on school websites are real; emails from licensed lists can\'t be published and show as •••. Nothing is saved.';
   document.body.insertBefore(bar,document.body.firstChild);
   $('soBtn').textContent='Exit demo';
   $('app').style.display='block';
