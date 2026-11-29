@@ -50,8 +50,6 @@ Output per school: total players, a class-by-position count grid, which reader m
 - **Ceiling** = floor + the school's average yearly roster losses from transfers and departures (from past seasons).
 - D1 rosters get a caveat because of the five-seasons-in-five-years eligibility rule, which keeps some seniors around.
 
-Example: UAlbany 2026-27 has 15 players. For the class of 2027, it shows 1–7 openings; for 2028, 5–11.
-
 **3. Keep coach contacts current.** `coach-sweep.js` runs after each staff-page pass. Its rules are built so a bad page can't damage good data:
 
 - Nothing is deleted. Departed coaches are archived and can be restored.

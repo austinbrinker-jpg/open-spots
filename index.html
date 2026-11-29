@@ -139,36 +139,6 @@ footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-size:.9
     </section>
 
     <section>
-      <h2>How an opening is counted</h2>
-      <p>Each roster becomes a grid of class year by position. Players who exhaust eligibility leave a guaranteed spot. Transfers and early departures add more, so the upper bound comes from comparing each program's rosters season to season.</p>
-
-      <div class="box">
-        <div class="scroll">
-          <table class="roster">
-            <caption>UAlbany men's basketball, 2026-27 roster (15 players)</caption>
-            <thead><tr><th scope="col">Class</th><th scope="col">G</th><th scope="col">F</th><th scope="col">C</th></tr></thead>
-            <tbody>
-              <tr class="grad"><th scope="row">Senior <span class="tag">leaves 2027</span></th><td>1</td><td>0</td><td>0</td></tr>
-              <tr class="next"><th scope="row">Junior <span class="tag">leaves 2028</span></th><td>4</td><td>1</td><td>0</td></tr>
-              <tr><th scope="row">Sophomore</th><td>2</td><td>0</td><td>1</td></tr>
-              <tr><th scope="row">Freshman</th><td>2</td><td>3</td><td>1</td></tr>
-            </tbody>
-            <tfoot><tr><th scope="row">Total</th><td>9</td><td>4</td><td>2</td></tr></tfoot>
-          </table>
-        </div>
-        <div class="calc" aria-label="Openings calculation">
-          <dl>
-            <dt>Floor</dt><dd>Seniors and grads who exhaust eligibility. For 2027: 1 guard.</dd>
-            <dt>Attrition</dt><dd>Average players lost per year, from comparing two full seasons of this roster: 6.</dd>
-            <dt>Ceiling</dt><dd>Floor plus attrition.</dd>
-          </dl>
-          <div class="result">2027: 1 to 7 openings<small>2028: 5 to 11, led by four junior guards</small></div>
-        </div>
-      </div>
-      <p class="muted" style="font-size:.95rem;margin-top:.9rem">Every D1 projection carries a caveat: under the NCAA's five-seasons-in-five-years rule (final June 2026), D1 seniors may return for a fifth season, so D1 floors can run high through at least 2028.</p>
-    </section>
-
-    <section>
       <h2>What I built</h2>
       <div class="parts">
         <div><h3>Data model</h3><p>Postgres on Supabase: schools, rosters, openings, attrition, coach contacts, academic programs and majors. Row-level security keeps coach contacts members-only.</p></div>
