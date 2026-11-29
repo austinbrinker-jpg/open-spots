@@ -1367,12 +1367,12 @@ async function enterApp(){
     }catch(e){console.error('enterApp',e);showRetry();}
     finally{enterApp.busy=false;}
 }
-const DEMO_PROFILE={name:'Jordan Reed',first:'Jordan',last:'Reed',year:'2027',pos:'g',gpa:3.8,gpaW:4.25,sat:1360,act:null,testDate:null,
-  rigor:'Honors / several APs',calc:true,major:'Finance / Business',eng32:false,film:null,
-  notes:'Sample player for the demo. Every field is editable in step 1.',hIn:74,ppg:16.4,rpg:4.8,apg:5.3,st:'MD',cls:3,clsLabel:'Class 3A',
-  recW:18,recL:7,starter:true,honors:1,contact:1,circuit:0,regions:['Northeast','Mid-Atlantic'],divs:['NCAA D1','NCAA D2','NCAA D3'],
-  evs:[{n:'Winter showcase',d:'2027-01-17',t:'14:00',l:'Baltimore, MD'},{n:'Spring AAU tournament',d:'2027-04-10',t:'',l:'Philadelphia, PA'}],
-  events:'Winter showcase · Jan 17 2:00 PM · Baltimore, MD\nSpring AAU tournament · Apr 10 · Philadelphia, PA',share:false};
+const DEMO_PROFILE={name:'John Smith',first:'John',last:'Smith',year:'2027',pos:'g',gpa:3.97,gpaW:4.58,sat:1550,act:null,testDate:null,
+  rigor:'Most rigorous available',calc:true,major:'Finance / Business',eng32:false,film:null,
+  notes:'First-team all-state. Ivy League and UAA interest. Sample player for the demo; every field is editable in step 1.',hIn:76,ppg:23.8,rpg:6.2,apg:5.9,st:'NJ',cls:4,clsLabel:'Non-Public A',
+  recW:24,recL:4,starter:true,honors:3,contact:3,circuit:2,regions:['Northeast','Mid-Atlantic','Midwest'],divs:['NCAA D1','NCAA D3'],
+  evs:[{n:'Prep holiday showcase',d:'2026-12-28',t:'18:30',l:'Newark, NJ'},{n:'State tournament',d:'2027-02-27',t:'',l:'Trenton, NJ'},{n:'Spring circuit session 1',d:'2027-04-24',t:'',l:'Atlanta, GA'}],
+  events:'Prep holiday showcase · Dec 28 6:30 PM · Newark, NJ\nState tournament · Feb 27 · Trenton, NJ\nSpring circuit session 1 · Apr 24 · Atlanta, GA',share:false};
 async function enterDemo(){
   window.__PV=false;showLoading();
   const r=await fetch('demo-data.json');if(!r.ok)throw new Error('demo data '+r.status);
@@ -1380,12 +1380,12 @@ async function enterDemo(){
   OSF.DATA=D.schools||[];COACHES=D.coaches||{};MAJORS=D.majors||{};QLINKS=D.qlinks||{};EVENTS=D.events||[];
   (D.programs||[]).forEach(x=>{if(x.school_id)(PROGRAMS[x.school_id]=PROGRAMS[x.school_id]||[]).push(x);});
   loadProfile();if(!PROFILE)saveProfile(JSON.parse(JSON.stringify(DEMO_PROFILE)));
-  loadList();if(!LIST.length){LIST=['Johns Hopkins University','Amherst College','Tufts University','Swarthmore College','Washington University in St. Louis']
+  loadList();if(!LIST.length){LIST=['Harvard University','Princeton University','Yale University','New York University','University of Chicago','Johns Hopkins University']
     .map(n=>(OSF.DATA.find(d=>d.name===n)||{}).id).filter(Boolean);saveList();}
   hideLoading();
   const bar=document.createElement('div');
   bar.style.cssText='background:var(--gold);color:#1b1404;font-size:13.5px;line-height:1.45;padding:9px 16px;text-align:center';
-  bar.innerHTML='<b>Demo mode.</b> Sample player Jordan Reed (fictional), data snapshot from '+esc(D.asOf||'Nov 2026')+'. Edit anything in step 1 and the board rebuilds. Coach emails are masked and nothing is saved to the database.';
+  bar.innerHTML='<b>Demo mode.</b> Sample player John Smith (fictional). His list is open below; Find schools ranks all 1,071 programs for him. Edit anything in step 1 and the board rebuilds. Coach emails are masked and nothing is saved.';
   document.body.insertBefore(bar,document.body.firstChild);
   $('soBtn').textContent='Exit demo';
   $('app').style.display='block';
@@ -1393,10 +1393,10 @@ async function enterDemo(){
   sts.forEach(x=>{const o=document.createElement('option');o.value=o.textContent=x;$('eSt').appendChild(o);});
   const confs=[...new Set(OSF.DATA.map(d=>d.conference).filter(Boolean))].sort();
   confs.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('eConf').appendChild(o);});
-  goTab('board');
   try{renderBoard();}catch(e){console.error(e);}
   try{renderList();}catch(e){console.error(e);}
   try{renderEx();}catch(e){console.error(e);}
+  goTab('list');
   enterApp.done=true;
 }
 (async function(){
