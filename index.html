@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Spots Finder</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column on a navy masthead; the roster box score is the centerpiece. */
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --ink:#141b2d; --muted:#5a6378; --rule:#dde1ea;
+  --navy:#12306b; --navy-ink:#ffffff; --gold:#c99a2e; --gold-soft:#f6ecd2; --gold-ink:#6b4c06;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1222; --surface:#141c31; --ink:#e7eaf2; --muted:#9aa3b8; --rule:#26304a;
+  --navy:#0f2350; --navy-ink:#eef1f8; --gold:#e0b553; --gold-soft:#2e2611; --gold-ink:#f0cf80; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1222; --surface:#141c31; --ink:#e7eaf2; --muted:#9aa3b8; --rule:#26304a;
+  --navy:#0f2350; --navy-ink:#eef1f8; --gold:#e0b553; --gold-soft:#2e2611; --gold-ink:#f0cf80; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* masthead */
+.mast{background:var(--navy);color:var(--navy-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:2.75rem}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.mast h1{font-family:var(--display);font-weight:800;font-stretch:112%;font-size:clamp(2rem,5.2vw,3.1rem);line-height:1.05;letter-spacing:-.015em;margin:.7rem 0 .9rem;max-width:20ch;text-wrap:balance}
+h2,h3,.fig b,.calc .result,.ledger td:first-child{font-stretch:108%;letter-spacing:-.01em}
+.mast p.lede{font-size:1.15rem;max-width:40ch;margin:0 0 1.5rem;opacity:.95}
+.mast .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.95rem;opacity:.9;margin-bottom:1.6rem}
+.cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:#1b1404;font-weight:700;text-decoration:none;padding:.75rem 1.15rem;border-radius:6px}
+.cta:hover{filter:brightness(1.06)}
+.cta.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.cta{margin:0 .6rem .6rem 0}
+.cta:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cta-note{display:block;font-size:.88rem;opacity:.8;margin-top:.6rem}
+
+/* figures strip */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:-1.6rem 0 0}
+.fig{background:var(--surface);padding:1rem 1.1rem}
+.fig b{display:block;font-family:var(--display);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;color:var(--navy)}
+:root:not([data-theme="light"]) .fig b{color:inherit}
+.fig span{font-size:.86rem;color:var(--muted)}
+@media (prefers-color-scheme: light){.fig b{color:var(--navy)}}
+:root[data-theme="light"] .fig b{color:var(--navy)}
+@media (max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+main{padding-block:2.5rem 4rem}
+section{margin-top:3rem}
+h2{font-family:var(--display);font-weight:700;font-size:1.7rem;letter-spacing:.01em;margin:0 0 .6rem;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.3rem;margin:1.6rem 0 .3rem}
+p{max-width:65ch;margin:.5rem 0}
+.muted{color:var(--muted)}
+
+/* box score */
+.box{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem;margin-top:1.2rem;align-items:start}
+@media (max-width:700px){.box{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table.roster{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.95rem;font-variant-numeric:tabular-nums;background:var(--surface);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.roster caption{caption-side:top;text-align:left;font-family:var(--body);font-weight:700;font-size:.95rem;padding:0 0 .5rem}
+.roster th,.roster td{padding:.5rem .7rem;text-align:center;border-bottom:1px solid var(--rule)}
+.roster thead th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.roster tbody th{text-align:left;font-weight:500}
+.roster tr.grad td,.roster tr.grad th{background:var(--gold-soft);color:var(--gold-ink);font-weight:600}
+.roster tr.next td,.roster tr.next th{background:color-mix(in srgb,var(--gold-soft) 45%,transparent)}
+.roster tfoot td,.roster tfoot th{border-bottom:0;font-weight:600}
+.tag{display:inline-block;font-family:var(--mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:0 .35rem;margin-left:.4rem;vertical-align:1px}
+
+.calc{background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:1rem 1.1rem}
+.calc dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;margin:0;font-variant-numeric:tabular-nums}
+.calc dt{font-family:var(--mono);font-size:.85rem;color:var(--muted);padding-top:.15rem}
+.calc dd{margin:0}
+.calc .result{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--rule);font-family:var(--display);font-size:1.55rem;line-height:1.15}
+.calc .result small{display:block;font-family:var(--body);font-size:.9rem;color:var(--muted)}
+
+/* parts list */
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem 2rem;margin-top:1rem}
+@media (max-width:640px){.parts{grid-template-columns:1fr}}
+.parts div{min-width:0;border-top:2px solid var(--navy);padding-top:.6rem}
+:root:not([data-theme="light"]) .parts div{border-top-color:var(--gold)}
+@media (prefers-color-scheme: light){.parts div{border-top-color:var(--navy)}}
+:root[data-theme="light"] .parts div{border-top-color:var(--navy)}
+.parts h3{margin:0 0 .2rem;font-size:1.15rem}
+.parts p{font-size:.96rem;margin:0}
+
+/* sweep ledger */
+.ledger{width:100%;border-collapse:collapse;margin-top:1rem;font-variant-numeric:tabular-nums}
+.ledger td{padding:.55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.ledger td:first-child{font-family:var(--display);font-size:1.6rem;line-height:1.1;width:5.5ch;color:var(--gold-ink)}
+:root:not([data-theme="dark"]) .ledger td:first-child{color:var(--navy)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ledger td:first-child{color:var(--gold)}}
+:root[data-theme="dark"] .ledger td:first-child{color:var(--gold)}
+
+ul.plain{padding-left:1.1rem;max-width:65ch}
+ul.plain li{margin:.35rem 0}
+.status{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:.1rem .45rem;border-radius:4px;background:var(--gold-soft);color:var(--gold-ink)}
+footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-size:.92rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div class="eyebrow">Open Spots Finder · Austin Brinker · Sep–Nov 2026</div>
+    <h1>I built a tool that finds the open roster spots at 1,000+ college basketball programs.</h1>
+    <p class="lede">It reads every school's roster and tells a high-school player which programs actually have room for their class and position.</p>
+    <div class="meta">
+      <span>Solo build: product, data, front end, back end</span>
+      <span>Built for Academic Athletes Consulting LLC</span>
+    </div>
+    <a class="cta" href="https://app.academicathletes.com" target="_blank" rel="noopener">Open the live site ↗</a>
+    <a class="cta ghost" href="https://github.com/austinbrinker-jpg/open-spots" target="_blank" rel="noopener">See the code ↗</a>
+    <span class="cta-note">No login needed. Click "See the live sample" on the home page.</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="figs" role="list">
+    <div class="fig" role="listitem"><b>1,000+</b><span>NCAA D1, D2 and D3 programs</span></div>
+    <div class="fig" role="listitem"><b>5,398</b><span>coach contacts, checked against school sites</span></div>
+    <div class="fig" role="listitem"><b>2 yrs</b><span>of openings projected per program</span></div>
+    <div class="fig" role="listitem"><b>3</b><span>athletics-site platforms parsed</span></div>
+  </div>
+
+  <main>
+    <section>
+      <h2>The problem</h2>
+      <p>Families paying for recruiting help spend months emailing coaches at schools that have no room. A program with four sophomore guards is not taking a guard in your class, however good the fit looks on paper. Recruiting services sell "fit" lists, but none of them count the roster.</p>
+      <p>Every school already publishes the answer: its roster, with each player's class year and position. Nobody had read all of them, kept them current, and turned them into a number a 16-year-old can act on.</p>
+    </section>
+
+    <section>
+      <h2>How an opening is counted</h2>
+      <p>Each roster becomes a grid of class year by position. Players who exhaust eligibility leave a guaranteed spot. Transfers and early departures add more, so the upper bound comes from comparing each program's rosters season to season.</p>
+
+      <div class="box">
+        <div class="scroll">
+          <table class="roster">
+            <caption>UAlbany men's basketball, 2026-27 roster (15 players)</caption>
+            <thead><tr><th scope="col">Class</th><th scope="col">G</th><th scope="col">F</th><th scope="col">C</th></tr></thead>
+            <tbody>
+              <tr class="grad"><th scope="row">Senior <span class="tag">leaves 2027</span></th><td>1</td><td>0</td><td>0</td></tr>
+              <tr class="next"><th scope="row">Junior <span class="tag">leaves 2028</span></th><td>4</td><td>1</td><td>0</td></tr>
+              <tr><th scope="row">Sophomore</th><td>2</td><td>0</td><td>1</td></tr>
+              <tr><th scope="row">Freshman</th><td>2</td><td>3</td><td>1</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td>9</td><td>4</td><td>2</td></tr></tfoot>
+          </table>
+        </div>
+        <div class="calc" aria-label="Openings calculation">
+          <dl>
+            <dt>Floor</dt><dd>Seniors and grads who exhaust eligibility. For 2027: 1 guard.</dd>
+            <dt>Attrition</dt><dd>Average players lost per year, from comparing two full seasons of this roster: 6.</dd>
+            <dt>Ceiling</dt><dd>Floor plus attrition.</dd>
+          </dl>
+          <div class="result">2027: 1 to 7 openings<small>2028: 5 to 11, led by four junior guards</small></div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.95rem;margin-top:.9rem">Every D1 projection carries a caveat: under the NCAA's five-seasons-in-five-years rule (final June 2026), D1 seniors may return for a fifth season, so D1 floors can run high through at least 2028.</p>
+    </section>
+
+    <section>
+      <h2>What I built</h2>
+      <div class="parts">
+        <div><h3>Data model</h3><p>Postgres on Supabase: schools, rosters, openings, attrition, coach contacts, academic programs and majors. Row-level security keeps coach contacts members-only.</p></div>
+        <div><h3>Match engine</h3><p>Scores a player's grades, test scores and level against each school's admit rate, test policy and roster need, then sorts schools into reach, target and likely.</p></div>
+        <div><h3>Family side</h3><p>A saved school list, a "My Player" recruiting card with upcoming events, and share links that let a coach view a profile without an account.</p></div>
+        <div><h3>Coach side</h3><p>Invite-only coach accounts that can browse player profiles, keep a watchlist and message families.</p></div>
+        <div><h3>Payments</h3><p>Stripe subscriptions, currently in test mode ahead of launch.</p></div>
+        <div><h3>School marks</h3><p>A reviewed map of 1,020 school logos with a written usage policy and a takedown path, so the product never misuses a school's brand.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>The workflow I improved: keeping 1,000 programs current</h2>
+      <p>The data goes stale fast. Coaches change jobs every spring and rosters turn over every fall. A wrong email or an old roster sends a family's outreach to the wrong place, so the data has to be re-checked against each school's own site.</p>
+      <p>That was a manual job. I built a sweep that visits each school's staff and roster pages, parses them, compares them with the database, and applies only the changes it can defend. The November 2026 coach sweep:</p>
+      <table class="ledger">
+        <tr><td>1,056</td><td>school staff pages checked against the database</td></tr>
+        <tr><td>1,802</td><td>coaches added who were missing</td></tr>
+        <tr><td>538</td><td>departed coaches archived, not deleted, so any mistake can be undone</td></tr>
+        <tr><td>282</td><td>wrong or outdated email addresses corrected</td></tr>
+        <tr><td>48</td><td>head-coach changes caught, including one coach who moved between two schools we track</td></tr>
+      </table>
+
+      <h3>Problems I had to solve</h3>
+      <ul class="plain">
+        <li><strong>No server could reach the sites.</strong> School athletics sites block automated requests from cloud servers. I moved the scraping into a real browser session and kept the parser and results in browser storage that survives cross-site page loads.</li>
+        <li><strong>Three different site builders.</strong> Most schools use one of three athletics website platforms, each with its own markup. The parser tries a platform-specific reader first and falls back to a layout-agnostic one that finds the class-year cell and works outward to the player card.</li>
+        <li><strong>Not trusting the parser blindly.</strong> A school's coaches are only marked as gone if the page parsed cleanly, found a head coach and found at least half the expected staff. Anything that fails those checks is left alone and listed for review.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How I worked</h2>
+      <p>I own the product end to end: I scoped it with the company's founder, designed the data model and the openings method, built the site, and run the data refreshes. I used Claude as a pair programmer throughout, for writing and debugging code, building the parsers and checking the data, and I directed and reviewed every change that shipped.</p>
+      <p>Stack: static HTML and JavaScript on Vercel, Supabase (Postgres, auth, row-level security, RPC functions), Stripe, and a browser-based scraping pipeline.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">Austin Brinker · Johns Hopkins University · Shared with permission under my agreement with Academic Athletes Consulting LLC. No member data appears on this page.</div>
+</footer>
+</body>
+</html>
