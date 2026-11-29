@@ -181,29 +181,19 @@ footer{border-top:1px solid var(--rule);padding-block:1.5rem 2.5rem;font-size:.9
     </section>
 
     <section>
-      <h2>The workflow I improved: keeping 1,000 programs current</h2>
-      <p>The data goes stale fast. Coaches change jobs every spring and rosters turn over every fall. A wrong email or an old roster sends a family's outreach to the wrong place, so the data has to be re-checked against each school's own site.</p>
-      <p>That was a manual job. I built a sweep that visits each school's staff and roster pages, parses them, compares them with the database, and applies only the changes it can defend. The November 2026 coach sweep:</p>
+      <h2>Keeping 1,000 programs current</h2>
+      <p>Coaches change jobs every spring and rosters turn over every fall, so the data goes stale fast. I replaced the manual re-check with a sweep that reads each school's own site, compares it with the database, and applies only the changes it can verify. The November 2026 run:</p>
       <table class="ledger">
-        <tr><td>1,056</td><td>school staff pages checked against the database</td></tr>
-        <tr><td>1,802</td><td>coaches added who were missing</td></tr>
-        <tr><td>538</td><td>departed coaches archived, not deleted, so any mistake can be undone</td></tr>
-        <tr><td>282</td><td>wrong or outdated email addresses corrected</td></tr>
-        <tr><td>48</td><td>head-coach changes caught, including one coach who moved between two schools we track</td></tr>
+        <tr><td>1,056</td><td>school staff pages checked</td></tr>
+        <tr><td>1,802</td><td>missing coaches added</td></tr>
+        <tr><td>282</td><td>outdated emails corrected</td></tr>
+        <tr><td>48</td><td>head-coach changes caught</td></tr>
       </table>
-
-      <h3>Problems I had to solve</h3>
-      <ul class="plain">
-        <li><strong>No server could reach the sites.</strong> School athletics sites block automated requests from cloud servers. I moved the scraping into a real browser session and kept the parser and results in browser storage that survives cross-site page loads.</li>
-        <li><strong>Three different site builders.</strong> Most schools use one of three athletics website platforms, each with its own markup. The parser tries a platform-specific reader first and falls back to a layout-agnostic one that finds the class-year cell and works outward to the player card.</li>
-        <li><strong>Not trusting the parser blindly.</strong> A school's coaches are only marked as gone if the page parsed cleanly, found a head coach and found at least half the expected staff. Anything that fails those checks is left alone and listed for review.</li>
-      </ul>
     </section>
 
     <section>
       <h2>How I worked</h2>
-      <p>I own the product end to end: I scoped it with the company's founder, designed the data model and the openings method, built the site, and run the data refreshes. I used Claude as a pair programmer throughout, for writing and debugging code, building the parsers and checking the data, and I directed and reviewed every change that shipped.</p>
-      <p>Stack: static HTML and JavaScript on Vercel, Supabase (Postgres, auth, row-level security, RPC functions), Stripe, and a browser-based scraping pipeline.</p>
+      <p>Sole developer: I scoped it with the founder, designed the database and the openings method, built the site, and run the updates. I used Claude as an AI coding agent and reviewed every change. Stack: Postgres (Supabase), JavaScript, Stripe, Vercel.</p>
     </section>
   </main>
 </div>
