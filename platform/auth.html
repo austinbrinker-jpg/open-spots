@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Athletes · Member Access</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f6f3; --card:#fff; --navy:#0e1730; --navy2:#080F21; --gold:#D9BC6A; --golddark:#9A7B2D;
+    --ink:#1c2430; --ink2:#4a5364; --line:#e7e4dc; --red:#b3261e; --green:#1e7a4d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  .wrap{width:100%;max-width:430px}
+  .brand{text-align:center;margin-bottom:26px}
+  .brand h1{font-family:'Archivo';font-weight:800;font-size:26px;color:var(--navy);letter-spacing:-.4px}
+  .brand .tag{color:var(--ink2);font-size:13.5px;margin-top:5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 24px;
+        box-shadow:0 1px 3px rgba(14,23,48,.05)}
+  h2{font-family:'Archivo';font-weight:700;font-size:17px;color:var(--navy);margin-bottom:5px}
+  .sub{color:var(--ink2);font-size:13.5px;margin-bottom:20px;line-height:1.5}
+  label{display:block;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+        color:var(--ink2);margin-bottom:6px}
+  input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font-size:15px;
+        font-family:'Manrope';background:#fff;color:var(--ink)}
+  input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,188,106,.22)}
+  .field{margin-bottom:15px}
+  button{width:100%;padding:12px;border:0;border-radius:9px;font-family:'Archivo';font-weight:700;
+         font-size:14.5px;cursor:pointer;letter-spacing:.3px}
+  .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:var(--ink);
+        border:1px solid var(--line);font-family:'Manrope';font-weight:600;font-size:14.5px}
+  .gbtn:hover{border-color:#c9c5ba;background:#fafaf8}
+  .primary{background:var(--navy);color:#fff}
+  .primary:hover{background:var(--navy2)}
+  .primary:disabled{opacity:.55;cursor:default}
+  .ghost{background:transparent;color:var(--ink2);font-family:'Manrope';font-weight:600;font-size:13px;
+         padding:9px;margin-top:3px}
+  .ghost:hover{color:var(--navy)}
+  .divider{display:flex;align-items:center;gap:11px;margin:19px 0;color:var(--ink2);font-size:11.5px;
+           letter-spacing:1px;text-transform:uppercase}
+  .divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--line)}
+  .msg{padding:11px 13px;border-radius:9px;font-size:13.5px;margin-bottom:15px;line-height:1.5;display:none}
+  .msg.err{background:#fbeae9;color:var(--red);display:block}
+  .msg.ok{background:#e7f3ec;color:var(--green);display:block}
+  .paywall{text-align:center}
+  .price{font-family:'Archivo';font-weight:800;font-size:34px;color:var(--navy);margin:6px 0 2px}
+  .price span{font-size:15px;font-weight:600;color:var(--ink2)}
+  .perks{text-align:left;margin:19px 0;padding:0}
+  .perks li{list-style:none;font-size:13.5px;color:var(--ink);padding:7px 0 7px 25px;position:relative;line-height:1.45}
+  .perks li::before{content:'';position:absolute;left:4px;top:13px;width:7px;height:7px;border-radius:50%;
+                    background:var(--gold)}
+  .foot{text-align:center;margin-top:20px;color:var(--ink2);font-size:11.5px;line-height:1.6}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <h1>Academic Athletes</h1>
+    <div class="tag">Where ambition becomes admission.</div>
+    <div style="font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#8b93a5;margin-top:4px">Open Spots Finder</div>
+  </div>
+
+  <!-- STATE 1: signed out -->
+  <div class="card" id="signedOut">
+    <h2 id="authTitle">Create your account</h2>
+    <div class="sub" id="authSub">Free to create. Then unlock all 1,071 programs, exact roster openings, and coach contacts.</div>
+    <div class="msg" id="msg1"></div>
+
+    <button class="gbtn" id="googleBtn">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.6l6.2 5.2C41.4 35.4 44 30.2 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="divider">or use email</div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+    </div>
+    <div class="field">
+      <label for="pw">Password</label>
+      <input type="password" id="pw" autocomplete="new-password" placeholder="6+ characters">
+    </div>
+    <button class="primary" id="mainBtn">Create account</button>
+    <button class="ghost" id="modeBtn">Already have an account? Sign in</button>
+    <button class="ghost" id="linkBtn" style="font-size:12px">Or email me a one-time sign-in link</button>
+    <button class="ghost" id="coachBtn" style="font-size:12px">College coach? Get free scouting access</button>
+    <div id="coachForm" style="display:none;margin-top:10px;text-align:left">
+      <div class="sub" style="margin-bottom:8px">Free for college coaches. Use the email your invite was sent to for instant access; other requests are reviewed within a day. Then create your account above.</div>
+      <input id="cName" placeholder="Your name" style="margin-bottom:8px">
+      <input id="cSchool" list="cSchools" placeholder="College / program" style="margin-bottom:8px" autocomplete="off"><datalist id="cSchools"></datalist>
+      <select id="cDiv" style="margin-bottom:8px"><option value="">Division</option><option>NCAA D1</option><option>NCAA D2</option><option>NCAA D3</option><option>NAIA</option><option>JUCO</option><option>Other</option></select>
+      <select id="cTitle"><option value="">Title</option><option>Head Coach</option><option>Associate Head Coach</option><option>Assistant Coach</option><option>Director of Basketball Operations</option><option>Recruiting Coordinator</option><option>Graduate Assistant</option><option>Video Coordinator</option><option>Other</option></select>
+    </div>
+  </div>
+
+  <!-- STATE 2: signed in, no active subscription -->
+  <div class="card paywall hidden" id="paywall">
+    <h2>Unlock the Open Spots Finder</h2>
+    <div class="sub">Your account is active. The Open Spots Finder is a membership.</div>
+    <div style="display:flex;gap:8px;justify-content:center;margin:6px 0 12px">
+      <button type="button" class="planBtn on" data-plan="monthly" style="border:2px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:10px 16px;font-family:'Archivo';font-weight:700;font-size:14px;cursor:pointer">$24 / month</button>
+      <button type="button" class="planBtn" data-plan="annual" style="border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font-family:'Archivo';font-weight:700;font-size:14px;cursor:pointer">$240 / year<span style="font-weight:500;font-size:11.5px"> · two months free</span></button>
+    </div>
+    <ul class="perks">
+      <li><b>A personal board, not a database:</b> answer a few questions and all 1,071 NCAA programs get graded against your athlete: Likely, Target, Reach, High reach</li>
+      <li>2027 and 2028 roster openings by position, counted from published rosters</li>
+      <li>Admissions, test policies, aid, and which schools carry real finance and engineering majors</li>
+    </ul>
+    <div style="background:var(--bg);border-radius:11px;padding:13px 15px;text-align:left;font-size:12.5px;line-height:1.6;color:var(--ink2);margin-bottom:16px">
+      <b style="color:var(--navy)">Want the doors opened, not just mapped?</b><br>
+      Our consulting clients get an honest evaluation from a coach who has placed 2,000+ athletes at high-academic programs over 15 years, plus personal outreach through a private network of 136+ head-coach relationships. Ask about client openings at academicathletes.com.
+    </div>
+    <button class="primary" id="subBtn">Continue to checkout</button>
+    <button class="ghost" id="signOut1">Sign out</button>
+    <div class="foot">Cancel anytime. Openings are counted from published rosters, not confirmed by schools.</div>
+  </div>
+
+  <!-- STATE 3: checking -->
+  <div class="card hidden" id="loading">
+    <h2>Checking your access</h2>
+    <div class="sub">One moment.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data-layer.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const show = (id) => {
+    ['signedOut', 'paywall', 'loading'].forEach((s) => $(s).classList.add('hidden'));
+    $(id).classList.remove('hidden');
+  };
+  const say = (text, kind) => {
+    const m = $('msg1');
+    m.textContent = text;
+    m.className = 'msg ' + (kind || 'ok');
+  };
+
+  // Where a member lands once access is confirmed.
+  const APP_URL = 'index.html';
+
+  // a saved auth token on this device means a sign-in is finishing - never
+  // flash the login form at a member while Google's handshake completes
+  const hasTok = (() => { try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.indexOf('sb-') === 0 && k.indexOf('-auth-token') > 0) return true; } } catch (e) {} return false; })();
+  const t0 = Date.now();
+  let finalizing = false;
+  async function route() {
+    await OSF.loadRole();
+    if (!OSF.session) {
+      if (hasTok && Date.now() - t0 < 8000) {
+        setTimeout(route, 1200);
+        return;
+      }
+      $('authTitle').textContent = 'Create your account';
+      $('authSub').textContent = 'Free to create. Then unlock all 1,071 programs, exact roster openings, and coach contacts.';
+      return show('signedOut');
+    }
+    if (OSF.role === 'coach' || localStorage.getItem('coach_apply') || new URLSearchParams(location.search).get('next') === 'coach') { window.location.href = '/coach.html'; return; }
+    if (OSF.hasAccess) { window.location.href = APP_URL; return; }
+    if (justPaid && !finalizing) { finalizing = true; finalizePayment(); return; }
+    if (!finalizing) show('paywall');
+  }
+
+  let mode = 'signup'; // 'signup' | 'signin'
+  $('modeBtn').addEventListener('click', () => {
+    mode = mode === 'signup' ? 'signin' : 'signup';
+    $('authTitle').textContent = mode === 'signup' ? 'Create your account' : 'Welcome back';
+    $('authSub').textContent = mode === 'signup'
+      ? 'Free to create. Then unlock all 1,071 programs, exact roster openings, and coach contacts.'
+      : 'Sign in to open your board.';
+    $('mainBtn').textContent = mode === 'signup' ? 'Create account' : 'Sign in';
+    $('modeBtn').textContent = mode === 'signup' ? 'Already have an account? Sign in' : 'New here? Create an account';
+    $('pw').autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
+  });
+
+  $('googleBtn').addEventListener('click', async () => {
+    try { await OSF.signInGoogle(); }
+    catch (e) { say('Google sign-in is not enabled yet. Use email below.', 'err'); }
+  });
+
+  $('coachBtn').addEventListener('click', async () => { window.__coachMode = !window.__coachMode; if (window.__coachMode && !window.__cSch) { try { const { data } = await OSF.db.from('schools').select('id,name,division').order('name'); window.__cSch = data || []; $('cSchools').innerHTML = window.__cSch.map(x => '<option value="' + x.name.replace(/"/g, '&quot;') + '">').join(''); $('cSchool').addEventListener('input', () => { const m = window.__cSch.find(x => x.name.toLowerCase() === $('cSchool').value.trim().toLowerCase()); if (m && m.division) $('cDiv').value = m.division; }); } catch (e) {} } $('coachForm').style.display = window.__coachMode ? 'block' : 'none'; $('coachBtn').textContent = window.__coachMode ? 'Not a coach? Hide this' : 'College coach? Get free scouting access'; });
+  setTimeout(() => { const qs = new URLSearchParams(location.search); if (qs.get('next') === 'coach' && !window.__coachMode) { $('coachBtn').click(); $('authTitle').textContent = 'Coach access'; $('authSub').textContent = 'Create your account with the email your invite was sent to and you are in immediately.'; const em = qs.get('email'); if (em && $('email')) $('email').value = em; const sc = qs.get('school'); if (sc) { $('cSchool').value = sc; let n = 0; const t = setInterval(() => { n++; if (window.__cSch) { $('cSchool').dispatchEvent(new Event('input')); clearInterval(t); } if (n > 40) clearInterval(t); }, 250); } } }, 1500);
+  $('mainBtn').addEventListener('click', async () => {
+    const email = $('email').value.trim(), pw = $('pw').value;
+    if (window.__coachMode) { const n = $('cName').value.trim(), s = $('cSchool').value.trim(), dv = $('cDiv').value, ti = $('cTitle').value; if (!n || !s || !dv || !ti) return say('Coach name, college, division and title are all required.', 'err'); const m = (window.__cSch || []).find(x => x.name.toLowerCase() === s.toLowerCase()); localStorage.setItem('coach_apply', JSON.stringify({ name: n, school: s, school_id: m ? m.id : null, division: dv, title: ti })); }
+    if (!email || !pw) return say('Email and password are both required.', 'err');
+    if (pw.length < 6) return say('Password needs at least 6 characters.', 'err');
+    $('mainBtn').disabled = true;
+    try {
+      if (mode === 'signup') {
+        const data = await OSF.signUp(email, pw);
+        if (!data.session) {
+          say('Almost there. We sent a confirmation link to ' + email + ' \u2014 click it and you\u2019re in.', 'ok');
+        } else { await route(); }
+      } else {
+        await OSF.signIn(email, pw);
+        await route();
+      }
+    } catch (e) {
+      say(e.message || 'That did not work. Try again.', 'err');
+    } finally {
+      $('mainBtn').disabled = false;
+    }
+  });
+
+  $('linkBtn').addEventListener('click', async () => {
+    const email = $('email').value.trim();
+    if (!email) return say('Enter your email first.', 'err');
+    $('linkBtn').disabled = true;
+    try {
+      await OSF.sendLoginLink(email);
+      say('Check your email. The link signs you in, no password needed.', 'ok');
+    } catch (e) {
+      say(e.message || 'Could not send the link. Try again.', 'err');
+    } finally {
+      $('linkBtn').disabled = false;
+    }
+  });
+
+  $('subBtn').addEventListener('click', async () => {
+    $('subBtn').disabled = true;
+    try {
+      // Checkout session is created server-side; the secret key never touches the browser.
+      const res = await fetch(OSF_CHECKOUT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + OSF.session.access_token,
+        },
+        body: JSON.stringify({ returnUrl: window.location.origin + window.location.pathname, plan: PLAN }),
+      });
+      const { url, error } = await res.json().catch(() => ({}));
+      if (error) throw new Error(error);
+      if (!url) throw new Error('Checkout unavailable. Try again in a minute.');
+      window.location.href = url;
+    } catch (e) {
+      alert('Could not start checkout: ' + e.message);
+      $('subBtn').disabled = false;
+    }
+  });
+
+  $('signOut1').addEventListener('click', async () => { await OSF.signOut(); show('signedOut'); });
+
+  let PLAN = 'monthly';
+  document.querySelectorAll('.planBtn').forEach((b) => b.addEventListener('click', () => {
+    PLAN = b.dataset.plan;
+    document.querySelectorAll('.planBtn').forEach((x) => {
+      const on = x === b;
+      x.style.background = on ? 'var(--navy)' : '#fff';
+      x.style.color = on ? '#fff' : 'var(--ink)';
+      x.style.borderColor = on ? 'var(--navy)' : 'var(--line)';
+    });
+  }));
+
+  // Back from Stripe: the webhook can take a few seconds to write the
+  // subscription. Poll access instead of flashing the paywall at a payer.
+  const justPaid = /(^|[?&])paid=1/.test(window.location.search);
+  async function finalizePayment() {
+    $('loading').querySelector('h2').textContent = 'Finalizing your membership…';
+    $('loading').querySelector('.sub').textContent = 'Payment received. Setting up your board.';
+    show('loading');
+    for (let i = 0; i < 15; i++) {
+      await new Promise((r) => setTimeout(r, 2500));
+      await OSF.loadRole();
+      if (OSF.hasAccess) { window.location.href = APP_URL; return; }
+    }
+    show('paywall');
+    say('Payment received — your access is still activating. Refresh in a minute; if this persists, email us.', 'ok');
+  }
+
+  show('loading');
+  OSF.init();
+  route();
+  // Magic-link returns land here with a session in the URL fragment.
+  OSF.db.auth.onAuthStateChange(() => route());
+})();
+</script>
+</body>
+</html>

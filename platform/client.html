@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Athletes · Client Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f6f3;--card:#fff;--navy:#0e1730;--navy2:#080F21;--gold:#D9BC6A;--golddark:#9A7B2D;
+    --ink:#1c2430;--ink2:#4a5364;--line:#e7e4dc;--green:#1e7a4d;--greenbg:#e7f3ec;--red:#b3261e;--redbg:#fbeae9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px}
+  header{background:var(--navy2);color:#fff;padding:13px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header .brand{font-family:'Archivo';font-weight:800;font-size:16px}
+  header .brand span{color:var(--gold)}
+  header .tag{background:var(--gold);color:var(--navy2);font-family:'Archivo';font-weight:800;font-size:10.5px;
+    letter-spacing:1px;border-radius:6px;padding:3px 9px;text-transform:uppercase}
+  header a{margin-left:auto;color:#cfd6e4;font-size:13px;text-decoration:none}
+  main{max-width:1020px;margin:0 auto;padding:26px 18px 90px}
+  h1{font-family:'Archivo';font-weight:800;font-size:24px;color:var(--navy);margin-bottom:2px}
+  .sub{color:var(--ink2);font-size:13.5px;margin-bottom:20px}
+  .sec{font-family:'Archivo';font-weight:700;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--golddark);margin:26px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .grid2 label{display:block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--ink2);margin:4px 0 3px}
+  .grid2 input,.grid2 select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-family:'Manrope'}
+  .full{grid-column:1/-1}
+  button.go{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px 16px;
+    font-family:'Archivo';font-weight:700;font-size:13px;cursor:pointer;margin-top:10px}
+  .chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.4px}
+  .c-doc{background:var(--greenbg);color:var(--green)}
+  .c-miss{background:#f3f1ea;color:var(--ink2)}
+  .c-stage{background:#eef1f8;color:var(--navy)}
+  .c-pin{background:var(--gold);color:var(--navy2)}
+  .tgt{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin-bottom:10px}
+  .tgt.pinned{border-left-color:var(--golddark)}
+  .tgt h3{font-family:'Archivo';font-size:15.5px;color:var(--navy)}
+  .tgt .meta{color:var(--ink2);font-size:12px;margin:2px 0 8px}
+  .tgt .snote{background:#faf6ea;border-radius:8px;padding:8px 11px;font-size:13px;margin:8px 0}
+  .tgt .snote b{color:var(--golddark)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .row select,.row input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:12.5px;font-family:'Manrope'}
+  .row input{flex:1;min-width:160px}
+  .task{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .task:last-child{border-bottom:0}
+  .task input[type=checkbox]{margin-top:3px;width:16px;height:16px}
+  .task.done .t{text-decoration:line-through;color:var(--ink2)}
+  .task .t{font-weight:600;font-size:14px}
+  .task .d{color:var(--ink2);font-size:12.5px;line-height:1.5}
+  .task .due{font-size:11.5px;font-weight:700;color:var(--golddark)}
+  .task .due.past{color:var(--red)}
+  .ev{font-size:13px;padding:8px 4px;border-bottom:1px solid var(--line)}
+  .ev:last-child{border-bottom:0}
+  .ev .who{color:var(--ink2);font-size:11.5px}
+  .addrow{display:flex;gap:8px;margin-bottom:10px}
+  .addrow input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:'Manrope'}
+  .hint{color:var(--ink2);font-size:12.5px;line-height:1.6}
+  .msg{font-size:12.5px;margin-top:6px}
+  .msg.ok{color:var(--green)}.msg.err{color:var(--red)}
+  .loadwrap{text-align:center;padding:80px 0;color:var(--ink2)}
+  #schoolPick{position:relative}
+  #pickList{position:absolute;left:0;right:0;top:100%;background:#fff;border:1px solid var(--line);border-radius:10px;z-index:5;max-height:260px;overflow:auto;box-shadow:0 8px 24px rgba(14,23,48,.12)}
+  #pickList div{padding:9px 12px;font-size:13.5px;cursor:pointer}
+  #pickList div:hover{background:#f4f2ec}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ACADEMIC <span>ATHLETES</span></div>
+  <span class="tag">Client Vault</span>
+  <a href="index.html">Open Spots Finder →</a>
+</header>
+<main>
+  <div class="loadwrap" id="loading">Opening your Vault…</div>
+  <div id="app" style="display:none"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data-layer.js"></script>
+<script>
+(function(){
+'use strict';
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAGES=[['identified','On the list'],['contacted','Reached out'],['film_sent','Film sent'],
+  ['coach_responded','Coach responded'],['pre_read','Pre-read'],['visit','Visit'],
+  ['offer','Offer / spot'],['committed','Committed'],['closed','Closed']];
+const SLBL=Object.fromEntries(STAGES);
+let FAM=null,TARGETS=[],TASKS=[],FEED=[],SCH={},SCHLIST=[];
+
+async function loadAll(){
+  const qs=new URLSearchParams(location.search);
+  let q=OSF.db.from('families').select('*').order('created_at');
+  const {data:fams}=await q;
+  if(!fams||!fams.length){FAM=null;return;}
+  FAM=(qs.get('fid')&&fams.find(f=>String(f.id)===qs.get('fid')))||fams[0];
+  const [{data:tg},{data:tk},{data:ev},{data:lg},{data:sc}]=await Promise.all([
+    OSF.db.from('targets').select('*').eq('family_id',FAM.id),
+    OSF.db.from('vault_tasks').select('*').eq('family_id',FAM.id).order('sort'),
+    OSF.db.from('pipeline_events').select('*').eq('family_id',FAM.id).order('at',{ascending:false}).limit(30),
+    OSF.db.from('family_log').select('*').eq('family_id',FAM.id).order('created_at',{ascending:false}).limit(30),
+    OSF.db.from('schools').select('id,name,division,conference,location')
+  ]);
+  TARGETS=tg||[];TASKS=tk||[];
+  SCHLIST=sc||[];SCH={};SCHLIST.forEach(s=>SCH[s.id]=s);
+  FEED=[...(ev||[]).map(e=>({at:e.at,who:e.actor_name,txt:(SCH[e.school_id]?.name||'School')+': '+(SLBL[e.from_stage]||e.from_stage||'added')+' → '+(SLBL[e.to_stage]||e.to_stage)})),
+        ...(lg||[]).map(l=>({at:l.created_at,who:l.by_name,txt:(l.school_id&&SCH[l.school_id]?SCH[l.school_id].name+': ':'')+l.note}))]
+    .sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,30);
+}
+
+function docChip(url,label){return url?'<a class="chip c-doc" href="'+esc(url)+'" target="_blank" rel="noopener">'+label+' ✓</a>':'<span class="chip c-miss">'+label+' — add link</span>';}
+function ordered(){return TARGETS.slice().sort((a,b)=>(b.pinned-a.pinned)||((a.priority??99)-(b.priority??99))||String(a.updated_at).localeCompare(b.updated_at));}
+
+function render(){
+  if(!FAM){$('app').innerHTML='<div class="card"><h1>Your Vault is almost ready</h1><div class="hint">Your advisor has not linked this login to an athlete file yet. Text Scott and it will appear here.</div></div>';return;}
+  const f=FAM;
+  const h=(i)=>i?Math.floor(i/12)+"'"+(i%12)+'"':'—';
+  $('app').innerHTML=`
+  <h1>${esc(f.athlete_name)}</h1>
+  <div class="sub">Class of ${esc(f.grad_year||'')} · ${esc(f.position||'')} ${f.height_in?'· '+h(f.height_in):''} · ${esc(f.high_school||'')}${f.hs_state?', '+esc(f.hs_state):''}</div>
+
+  <div class="sec">The dossier — every claim backed by a document</div>
+  <div class="card">
+    <div style="margin-bottom:10px">${docChip(f.transcript_url,'Transcript')} ${docChip(f.test_report_url,'Test report')} ${docChip(f.film_url,'Film')} ${docChip(f.schedule_url,'Season schedule')}</div>
+    <div class="grid2" id="dg">
+      <div><label>GPA (unweighted)</label><input id="dGpa" type="number" step="0.01" value="${f.gpa??''}"></div>
+      <div><label>GPA (weighted)</label><input id="dGpaW" type="number" step="0.01" value="${f.gpa_w??''}"></div>
+      <div><label>SAT</label><input id="dSat" type="number" value="${f.sat??''}"></div>
+      <div><label>ACT</label><input id="dAct" type="number" value="${f.act??''}"></div>
+      <div><label>PPG</label><input id="dPpg" type="number" step="0.1" value="${f.ppg??''}"></div>
+      <div><label>RPG / APG</label><div style="display:flex;gap:6px"><input id="dRpg" type="number" step="0.1" value="${f.rpg??''}"><input id="dApg" type="number" step="0.1" value="${f.apg??''}"></div></div>
+      <div><label>Team record</label><div style="display:flex;gap:6px"><input id="dW" type="number" placeholder="W" value="${f.team_w??''}"><input id="dL" type="number" placeholder="L" value="${f.team_l??''}"></div></div>
+      <div><label>Height</label><select id="dHt"><option value="">—</option>${Array.from({length:22},(_,i)=>64+i).map(x=>`<option value="${x}"${f.height_in===x?' selected':''}>${Math.floor(x/12)}'${x%12}"</option>`).join('')}</select></div>
+      <div class="full"><label>Transcript link</label><input id="dTr" value="${esc(f.transcript_url||'')}" placeholder="Google Drive link"></div>
+      <div class="full"><label>Test report link</label><input id="dTe" value="${esc(f.test_report_url||'')}" placeholder="College Board / ACT PDF link"></div>
+      <div class="full"><label>Film link</label><input id="dFi" value="${esc(f.film_url||'')}" placeholder="Hudl / YouTube"></div>
+      <div class="full"><label>Season schedule link</label><input id="dSc" value="${esc(f.schedule_url||'')}" placeholder="MaxPreps schedule"></div>
+    </div>
+    <button class="go" id="dSave">Save dossier</button><div class="msg" id="dMsg"></div>
+  </div>
+
+  <div class="sec">The board — curated with Scott</div>
+  <div class="card" id="schoolPick">
+    <div class="addrow"><input id="addQ" placeholder="Add a school to the board… (type a name)" autocomplete="off"></div>
+    <div id="pickList" style="display:none"></div>
+    <div class="hint">Gold-edged schools are pinned by Scott. Move the stage as things happen — every change is logged with your name so everyone stays on the same page.</div>
+  </div>
+  <div id="tgts">${ordered().map(t=>{
+    const s=SCH[t.school_id]||{};
+    return `<div class="tgt${t.pinned?' pinned':''}" data-tid="${t.id}">
+      <h3>${t.pinned?'<span class="chip c-pin">Scott’s pick</span> ':''}${esc(s.name||'School')}</h3>
+      <div class="meta">${esc(s.division||'')} · ${esc(s.conference||'')} · ${esc(s.location||'')}</div>
+      <span class="chip c-stage">${esc(SLBL[t.stage]||t.stage)}</span>
+      ${t.scott_note?'<div class="snote"><b>Scott:</b> '+esc(t.scott_note)+'</div>':''}
+      <div class="row">
+        <select data-stage="${t.id}">${STAGES.map(([v,l])=>`<option value="${v}"${t.stage===v?' selected':''}>${l}</option>`).join('')}</select>
+        <input data-fnote="${t.id}" placeholder="Your note (saved on change)" value="${esc(t.family_note||'')}">
+      </div></div>`;}).join('')||'<div class="hint">No schools on the board yet — add one above, or Scott will seed it.</div>'}
+  </div>
+
+  <div class="sec">The timeline — what happens when</div>
+  <div class="card">${TASKS.map(t=>{
+    const past=t.due&&!t.done&&t.due<new Date().toISOString().slice(0,10);
+    return `<div class="task${t.done?' done':''}"><input type="checkbox" data-task="${t.id}"${t.done?' checked':''}>
+      <div><div class="t">${esc(t.title)} ${t.due?'<span class="due'+(past?' past':'')+'">'+esc(t.due)+'</span>':''}</div>
+      <div class="d">${esc(t.detail||'')}</div></div></div>`;}).join('')||'<div class="hint">Checklist appears once Scott activates your season plan.</div>'}
+  </div>
+
+  <div class="sec">Activity</div>
+  <div class="card">
+    <div class="addrow"><input id="logNote" placeholder="Log something — 'Coach from Tufts emailed today'…"><button class="go" style="margin:0" id="logAdd">Log</button></div>
+    <div id="feed">${FEED.map(e=>`<div class="ev">${esc(e.txt)}<div class="who">${esc(e.who||'')} · ${esc(String(e.at).slice(0,10))}</div></div>`).join('')||'<div class="hint">Activity from you, Scott, and the team shows up here.</div>'}</div>
+  </div>`;
+  wire();
+}
+
+function wire(){
+  $('dSave').addEventListener('click',async()=>{
+    const upd={gpa:num('dGpa'),gpa_w:num('dGpaW'),sat:num('dSat'),act:num('dAct'),ppg:num('dPpg'),rpg:num('dRpg'),apg:num('dApg'),
+      team_w:num('dW'),team_l:num('dL'),height_in:num('dHt'),transcript_url:val('dTr'),test_report_url:val('dTe'),
+      film_url:val('dFi'),schedule_url:val('dSc')};
+    const {error}=await OSF.db.from('families').update(upd).eq('id',FAM.id);
+    const m=$('dMsg');
+    if(error){m.textContent=error.message;m.className='msg err';}
+    else{Object.assign(FAM,upd);m.textContent='Saved.';m.className='msg ok';setTimeout(render,600);}
+  });
+  document.querySelectorAll('[data-stage]').forEach(el=>el.addEventListener('change',async()=>{
+    const {error}=await OSF.db.from('targets').update({stage:el.value}).eq('id',+el.dataset.stage);
+    if(!error){await loadAll();render();}
+  }));
+  document.querySelectorAll('[data-fnote]').forEach(el=>el.addEventListener('change',async()=>{
+    await OSF.db.from('targets').update({family_note:el.value.trim()||null}).eq('id',+el.dataset.fnote);
+  }));
+  document.querySelectorAll('[data-task]').forEach(el=>el.addEventListener('change',async()=>{
+    await OSF.db.from('vault_tasks').update({done:el.checked}).eq('id',+el.dataset.task);
+    const t=TASKS.find(x=>x.id===+el.dataset.task);if(t)t.done=el.checked;render();
+  }));
+  $('logAdd').addEventListener('click',async()=>{
+    const note=$('logNote').value.trim();if(!note)return;
+    await OSF.db.from('family_log').insert({family_id:FAM.id,note,created_by:OSF.session.user.id,
+      by_name:OSF.session.user.email.split('@')[0]});
+    $('logNote').value='';await loadAll();render();
+  });
+  const q=$('addQ'),pl=$('pickList');
+  q.addEventListener('input',()=>{
+    const v=q.value.toLowerCase().trim();
+    if(v.length<2){pl.style.display='none';return;}
+    const have=new Set(TARGETS.map(t=>t.school_id));
+    const hits=SCHLIST.filter(s=>s.name.toLowerCase().includes(v)&&!have.has(s.id)).slice(0,8);
+    pl.innerHTML=hits.map(s=>`<div data-add="${s.id}">${esc(s.name)} <span style="color:var(--ink2);font-size:11.5px">${esc(s.division)}</span></div>`).join('');
+    pl.style.display=hits.length?'block':'none';
+    pl.querySelectorAll('[data-add]').forEach(d=>d.addEventListener('click',async()=>{
+      await OSF.db.from('targets').insert({family_id:FAM.id,school_id:+d.dataset.add,updated_by:OSF.session.user.id});
+      q.value='';pl.style.display='none';await loadAll();render();
+    }));
+  });
+}
+function num(id){const v=$(id).value;return v===''?null:+v;}
+function val(id){return $(id).value.trim()||null;}
+
+(async function(){
+  try{
+    await OSF.boot();
+    if(!OSF.session){location.href='auth.html';return;}
+    await loadAll();
+    // access = your login owns a family file, or you are staff.
+    // (RLS already limits the query to exactly those rows.)
+    if(!FAM&&!(OSF.role==='client'||OSF.role==='admin')){
+      $('loading').innerHTML='The Client Vault is for Academic Athletes consulting families.<br><br><a href="index.html">Go to the Open Spots Finder →</a>';return;}
+    $('loading').style.display='none';$('app').style.display='block';
+    render();
+  }catch(e){$('loading').textContent='Could not load: '+e.message;}
+})();
+})();
+</script>
+</body>
+</html>

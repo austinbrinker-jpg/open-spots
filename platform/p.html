@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Athlete Profile · Academic Athletes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f6f3;--navy:#0e1730;--navy2:#080F21;--gold:#D9BC6A;--golddark:#9A7B2D;
+    --ink:#1c2430;--ink2:#4a5364;--line:#e7e4dc;--cream:#f5f1e6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15.5px}
+  .hero{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#fff;padding:34px 20px 46px}
+  .hwrap{max-width:880px;margin:0 auto;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+  .brand{font-family:'Archivo';font-weight:800;font-size:14px;letter-spacing:2px;color:var(--gold);margin-bottom:22px}
+  .brand small{display:block;font-family:'Manrope';font-weight:600;font-size:10px;letter-spacing:1.6px;color:#8b93a5;margin-top:3px}
+  .photo{width:210px;height:260px;object-fit:cover;border-radius:16px;border:3px solid var(--gold);background:#1a2a4a}
+  .nophoto{width:210px;height:260px;border-radius:16px;border:3px solid var(--gold);background:#1a2a4a;
+    display:flex;align-items:center;justify-content:center;font-family:'Archivo';font-weight:800;font-size:64px;color:var(--gold)}
+  h1{font-family:'Archivo';font-weight:800;font-size:40px;line-height:1.05}
+  h1 span{color:var(--gold)}
+  .meta{font-size:17px;font-weight:700;color:#e8ebf2;margin-top:10px}
+  .sub{color:#9aa3b5;font-size:14px;margin-top:6px;line-height:1.6}
+  .chips{margin-top:12px}
+  .chip{display:inline-block;background:rgba(217,188,106,.16);color:var(--gold);font-size:12px;font-weight:700;
+    border-radius:20px;padding:4px 12px;margin:0 6px 6px 0}
+  main{max-width:880px;margin:-26px auto 70px;padding:0 20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 8px 26px rgba(15,25,50,.07)}
+  .sec{font-family:'Archivo';font-weight:700;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--golddark);margin-bottom:12px}
+  .stats{display:flex;gap:12px;flex-wrap:wrap}
+  .stat{flex:1;min-width:110px;background:var(--bg);border-radius:12px;padding:16px 8px;text-align:center}
+  .stat b{display:block;font-family:'Archivo';font-weight:800;font-size:30px;color:var(--navy)}
+  .stat span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink2)}
+  .acad{display:flex;gap:12px;flex-wrap:wrap}
+  .acad .stat{background:var(--cream)}
+  .kv{line-height:1.9;color:var(--ink2)}
+  .kv b{color:var(--ink)}
+  .film iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}
+  .btn{display:inline-block;background:var(--navy);color:#fff;font-family:'Archivo';font-weight:700;font-size:14px;
+    border-radius:10px;padding:12px 22px;text-decoration:none;margin:4px 8px 4px 0}
+  .btn.gold{background:var(--gold);color:var(--navy2)}
+  ul{margin-left:18px;line-height:2}
+  .foot{max-width:880px;margin:0 auto;padding:0 20px 50px;color:var(--ink2);font-size:13px;line-height:1.8}
+  .foot a{color:var(--navy);font-weight:700}
+  .center{max-width:560px;margin:90px auto;text-align:center;padding:0 20px}
+  .center h2{font-family:'Archivo';color:var(--navy);margin-bottom:10px}
+  @media(max-width:640px){h1{font-size:30px}.photo,.nophoto{width:160px;height:200px}}
+</style>
+</head>
+<body>
+<div id="page"><div class="center"><h2>Loading profile…</h2></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HON=['','All-league / all-conference','All-county / all-district','All-state or better'];
+const CIR=['','National circuit','Shoe circuit (EYBL / 3SSB / UA)'];
+function filmEmbed(u){
+  try{
+    const url=new URL(/^https?:/i.test(u)?u:'https://'+u);
+    if(!/^https?:$/.test(url.protocol))return null;
+    let id=null;
+    const host=url.hostname.toLowerCase().replace(/^(www|m)\./,'');
+    if(host==='youtu.be')id=url.pathname.slice(1).split('/')[0];
+    else if(host==='youtube.com')id=url.searchParams.get('v')||(url.pathname.startsWith('/embed/')?url.pathname.split('/')[2]:null);
+    if(id&&/^[\w-]{6,20}$/.test(id))return '<iframe src="https://www.youtube.com/embed/'+esc(id)+'" allowfullscreen loading="lazy"></iframe>';
+    return '<a class="btn gold" href="'+esc(url.href)+'" target="_blank" rel="noopener">▶ Watch film</a>';
+  }catch(e){return null;}
+}
+(async function(){
+  const page=document.getElementById('page');
+  const tok=new URLSearchParams(location.search).get('t')||'';
+  const dead=()=>{page.innerHTML='<div class="center"><h2>This profile isn\'t available</h2><p style="color:var(--ink2);line-height:1.7">The link may have been turned off by the family, or it\'s incomplete. If an athlete sent you this, ask them for a fresh link.</p><p style="margin-top:18px"><a class="btn" href="index.html">Academic Athletes home</a></p></div>';};
+  if(tok.length<24){dead();return;}
+  let sb=null,row=null;
+  try{
+    sb=supabase.createClient(window.OSF_SUPABASE_URL,window.OSF_SUPABASE_ANON_KEY);
+    const {data,error}=await sb.rpc('get_shared_profile',{tok});
+    if(error)throw error;
+    row=data;
+  }catch(e){console.error(e);}
+  if(!row||!row.data){dead();return;}
+  try{sb.rpc('log_share_view',{tok});}catch(e){}
+  const p=row.data;
+  const ht=p.hIn?Math.floor(p.hIn/12)+"'"+(p.hIn%12)+'"':null;
+  const pos={g:'Guard',f:'Forward / Wing',c:'Center'}[p.pos]||'';
+  const photo=row.photo_path?window.OSF_SUPABASE_URL+'/storage/v1/object/public/athlete-photos/'+encodeURIComponent(row.photo_path):null;
+  const film=p.film?filmEmbed(p.film):null;
+  const evs=String(p.events||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  const acads=[['GPA',p.gpa],['Weighted',p.gpaW],['SAT',p.sat],['ACT',p.act]].filter(a=>a[1]!=null);
+  document.title=(p.name||'Athlete')+' · Academic Athletes';
+  page.innerHTML=`
+  <div class="hero"><div class="hwrap" style="display:block"><div class="brand">ACADEMIC ATHLETES<small>RECRUITING PROFILE</small></div>
+    <div class="hwrap" style="padding:0">
+      ${photo?'<img class="photo" src="'+esc(photo)+'" alt="">':'<div class="nophoto">'+esc(((p.first||' ')[0]+(p.last||' ')[0]).toUpperCase())+'</div>'}
+      <div style="flex:1;min-width:240px">
+        <h1>${esc(p.first||'')} <span>${esc(p.last||'')}</span></h1>
+        <div class="meta">Class of ${esc(p.year||'—')} · ${esc(pos)}${ht?' · '+esc(ht):''}${p.st?' · '+esc(p.st):''}</div>
+        ${p.clsLabel?'<div class="sub">'+esc(p.clsLabel)+(p.recW!=null&&p.recL!=null?' · Team '+esc(p.recW)+'–'+esc(p.recL)+' last season':'')+(p.starter!==false?' · Starter':'')+'</div>':''}
+        <div class="chips">
+          ${p.honors?'<span class="chip">'+esc(HON[+p.honors]||'')+'</span>':''}
+          ${p.circuit?'<span class="chip">'+esc(CIR[+p.circuit]||'')+'</span>':''}
+          ${p.major?'<span class="chip">'+esc(p.major)+'</span>':''}
+        </div>
+      </div>
+    </div></div></div>
+  <main>
+    <div class="card"><div class="sec">Last season</div>
+      <div class="stats">
+        <div class="stat"><b>${p.ppg??'—'}</b><span>PPG</span></div>
+        <div class="stat"><b>${p.rpg??'—'}</b><span>RPG</span></div>
+        <div class="stat"><b>${p.apg??'—'}</b><span>APG</span></div>
+      </div></div>
+    ${acads.length?'<div class="card"><div class="sec">Academics</div><div class="acad">'+acads.map(([l,v])=>'<div class="stat"><b>'+esc(v)+'</b><span>'+l+'</span></div>').join('')+'</div>'+(p.rigor?'<div class="kv" style="margin-top:12px"><b>Course rigor:</b> '+esc(p.rigor)+(p.calc?' · Calculus':'')+'</div>':'')+'</div>':''}
+    ${film?'<div class="card film"><div class="sec">Film</div>'+film+'</div>':''}
+    ${evs.length?'<div class="card"><div class="sec">See me play</div><ul>'+evs.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>':''}
+    ${p.notes?'<div class="card"><div class="sec">More</div><div class="kv">'+esc(p.notes)+'</div></div>':''}
+    <div class="card"><div class="sec">Contact</div>
+      <div class="kv" style="margin-bottom:10px">Interested in ${esc(p.first||'this athlete')}? Reach the family directly, or view verified stats and film through the Academic Athletes scouting portal.</div>
+      ${row.contact_email?'<a class="btn" href="mailto:'+esc(row.contact_email)+'?subject='+encodeURIComponent('Recruiting interest — '+(p.name||''))+'">✉ Contact the family</a>':''}
+      <a class="btn gold" href="coach.html">Coach scouting access</a>
+    </div>
+  </main>
+  <div class="foot">This profile was shared by the athlete’s family through <a href="auth.html">Academic Athletes</a> — the recruiting platform where academics and game meet. Athletes: build your own profile and see every roster opening in the country.</div>`;
+})();
+</script>
+</body>
+</html>

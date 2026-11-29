@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Athletes · War Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f6f3;--card:#fff;--navy:#0e1730;--navy2:#080F21;--gold:#D9BC6A;--golddark:#9A7B2D;
+    --ink:#1c2430;--ink2:#4a5364;--line:#e7e4dc;--green:#1e7a4d;--greenbg:#e7f3ec;--red:#b3261e;--redbg:#fbeae9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px}
+  header{background:var(--navy2);color:#fff;padding:13px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  header .brand{font-family:'Archivo';font-weight:800;font-size:16px}
+  header .brand span{color:var(--gold)}
+  header .tag{background:var(--gold);color:var(--navy2);font-family:'Archivo';font-weight:800;font-size:10.5px;
+    letter-spacing:1px;border-radius:6px;padding:3px 9px;text-transform:uppercase}
+  header a{margin-left:auto;color:#cfd6e4;font-size:13px}
+  main{max-width:980px;margin:0 auto;padding:26px 18px 80px}
+  .search{display:flex;gap:10px;margin-bottom:18px}
+  .search input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-family:'Manrope'}
+  .search input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,188,106,.22)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+  .card h3{font-family:'Archivo';font-weight:700;font-size:16px;color:var(--navy)}
+  .meta{color:var(--ink2);font-size:12.5px;margin:3px 0 10px}
+  .kv{font-size:13px;color:var(--ink2);line-height:1.6}
+  .kv b{color:var(--ink)}
+  .sec{font-family:'Archivo';font-weight:700;font-size:11.5px;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--golddark);margin:14px 0 7px}
+  .ov{background:var(--bg);border-radius:9px;padding:9px 12px;margin-bottom:7px;font-size:13px}
+  .ov b{color:var(--navy)}
+  .ov .who{color:var(--ink2);font-size:11.5px}
+  .coach{background:var(--bg);border-radius:9px;padding:8px 12px;margin-bottom:6px;font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+  .coach b{color:var(--navy)}
+  form.newov{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:8px}
+  form.newov input{padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;font-family:'Manrope'}
+  form.newov .full{grid-column:1/-1}
+  form.newov button{grid-column:1/-1;background:var(--navy);color:#fff;border:0;border-radius:8px;padding:10px;
+    font-family:'Archivo';font-weight:700;font-size:13px;cursor:pointer}
+  .msg{font-size:12.5px;margin-top:6px}
+  .ok{color:var(--green)}.err{color:var(--red)}
+  .loadwrap{text-align:center;padding:80px 20px;color:var(--ink2)}
+  .hint{color:var(--ink2);font-size:13px;margin-bottom:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ACADEMIC <span>ATHLETES</span></div>
+  <span class="tag">War Room · Admin only</span>
+  <a href="index.html">← Member view</a>
+</header>
+<main>
+  <div class="loadwrap" id="loading">Checking credentials…</div>
+  <div id="app" style="display:none">
+    <div class="hint"><b>This page is invisible to members and clients.</b> Search any program to see everything: the data, your coach contacts, and your overrides. When a coach tells you something on a call, log it here; your word permanently outranks the scraped number and shows up with your name and date on it.</div>
+    <div class="sec" style="font-size:13px">Consulting clients</div>
+    <div id="clients"></div>
+    <div class="card" id="ncWrap">
+      <h3>New client</h3>
+      <form class="newov" id="ncForm">
+        <input name="aname" placeholder="Athlete name" required>
+        <input name="gyear" placeholder="Grad year (e.g. 2027)" type="number" required>
+        <input name="pos" placeholder="Position (Guard/Forward/Center)">
+        <input name="pemail" placeholder="Family login email (must have an account)">
+        <button type="submit">Create client + seed checklist</button>
+        <div class="msg full"></div>
+      </form>
+    </div>
+    <div class="sec" style="font-size:13px;margin-top:22px">Program intel</div>
+    <div class="search"><input id="q" placeholder="Search any of the 1,071 programs… (e.g. Bowdoin)"></div>
+    <div id="results"></div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data-layer.js"></script>
+<script>
+(function(){
+'use strict';
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let COACHES={},OVERRIDES={};
+
+async function loadAdminData(){
+  const {data:cc}=await OSF.db.from('coach_contacts').select('school_id,school_name,coach_name,title,email');
+  (cc||[]).forEach(c=>{const k=c.school_id||('n:'+c.school_name);(COACHES[k]=COACHES[k]||[]).push(c);});
+  const {data:ov}=await OSF.db.from('overrides').select('school_id,field,value,said_by,said_on,created_at');
+  (ov||[]).forEach(o=>{(OVERRIDES[o.school_id]=OVERRIDES[o.school_id]||[]).push(o);});
+}
+
+function card(d){
+  const o27=d.openings['2027'],o28=d.openings['2028'];
+  const rng=(o)=>!o?'n/a':String(o.floor??o.total??'n/a');
+  const coaches=COACHES[d.id]||[];
+  const ovs=(OVERRIDES[d.id]||[]).slice().sort((a,b)=>String(b.said_on||b.created_at).localeCompare(String(a.said_on||a.created_at)));
+  return `<div class="card" data-sid="${d.id}">
+    <h3>${esc(d.name)}</h3>
+    <div class="meta">${esc(d.division)} · ${esc(d.conference||'')} · ${esc(d.location||'')}</div>
+    <div class="kv"><b>2027:</b> ${rng(o27)} graduating (G ${o27?.g??0} / F ${o27?.f??0} / C ${o27?.c??0})
+      &nbsp; <b>2028:</b> ${rng(o28)} graduating<br>
+      <b>Roster:</b> ${esc(d.rosterYear||'n/a')} · ${d.rosterSize??'?'} players · ${esc(d.rosterConfidence||'')}
+      ${d.rosterUrl?' · <a href="'+esc(d.rosterUrl)+'" target="_blank" rel="noopener">source</a>':''}<br>
+      <b>Admit:</b> ${esc(d.admitRate||'n/a')} · <b>Tests:</b> ${esc((d.testRange||'n/a').split(';')[0])}<br>
+      <b>Aid:</b> ${esc(d.aid||'n/a')}</div>
+    ${coaches.length?'<div class="sec">Your coach contacts</div>'+coaches.map(c=>
+      `<div class="coach"><b>${esc(c.coach_name||'')}</b><span>${esc(c.title||'')}</span><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></div>`).join(''):''}
+    <div class="sec">Coach intel (outranks the data)</div>
+    ${ovs.length?ovs.map(o=>`<div class="ov"><b>${esc(o.field)}:</b> ${esc(o.value)}
+      <div class="who">${esc(o.said_by||'')} · ${esc(o.said_on||String(o.created_at).slice(0,10))}</div></div>`).join(''):'<div class="kv" style="margin-bottom:6px">Nothing logged yet.</div>'}
+    <form class="newov">
+      <input name="field" placeholder="What (e.g. 2027 guards)" required>
+      <input name="value" placeholder="What they said (e.g. taking two)" required>
+      <input name="who" placeholder="Who said it (e.g. Coach Smith)">
+      <input name="when" type="date">
+      <button type="submit">Log it</button>
+      <div class="msg full" ></div>
+    </form>
+  </div>`;
+}
+
+function render(){
+  const q=($('q').value||'').toLowerCase().trim();
+  const hits=q?OSF.DATA.filter(d=>d.name.toLowerCase().includes(q)).slice(0,8):[];
+  $('results').innerHTML=hits.map(card).join('')||(q?'<div class="hint">No program matches.</div>':'');
+  document.querySelectorAll('form.newov').forEach(f=>f.addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const sid=+f.closest('.card').dataset.sid;
+    const msg=f.querySelector('.msg');
+    const field=f.field.value.trim(),value=f.value.value.trim();
+    if(!field||!value)return;
+    const {error}=await OSF.db.from('overrides').insert({school_id:sid,field,value,
+      said_by:f.who.value.trim()||null,said_on:f.when.value||null,created_by:OSF.session.user.id});
+    if(error){msg.textContent='Could not save: '+error.message;msg.className='msg full err';}
+    else{msg.textContent='Logged. Your word now outranks the scraped number.';msg.className='msg full ok';
+      (OVERRIDES[sid]=OVERRIDES[sid]||[]).unshift({field,value,said_by:f.who.value,said_on:f.when.value,created_at:''});
+      setTimeout(render,700);}
+  }));
+}
+
+// ---- Client Vault: Scott's side ----
+const STAGES=[['identified','On the list'],['contacted','Reached out'],['film_sent','Film sent'],
+  ['coach_responded','Coach responded'],['pre_read','Pre-read'],['visit','Visit'],
+  ['offer','Offer / spot'],['committed','Committed'],['closed','Closed']];
+const SLBL=Object.fromEntries(STAGES);
+let FAMS=[],TGTS={},EVTS={};
+
+async function loadClients(){
+  const {data:f}=await OSF.db.from('families').select('*').order('created_at');
+  FAMS=f||[];TGTS={};EVTS={};
+  if(!FAMS.length)return;
+  const ids=FAMS.map(x=>x.id);
+  const {data:t}=await OSF.db.from('targets').select('*').in('family_id',ids);
+  (t||[]).forEach(x=>{(TGTS[x.family_id]=TGTS[x.family_id]||[]).push(x);});
+  const {data:e}=await OSF.db.from('pipeline_events').select('*').in('family_id',ids).order('at',{ascending:false}).limit(60);
+  (e||[]).forEach(x=>{(EVTS[x.family_id]=EVTS[x.family_id]||[]).push(x);});
+}
+
+function schoolName(id){const d=OSF.DATA.find(s=>s.id===id);return d?d.name:'School #'+id;}
+
+function clientCard(f){
+  const tg=(TGTS[f.id]||[]).slice().sort((a,b)=>(b.pinned-a.pinned)||String(a.stage).localeCompare(b.stage));
+  const ev=(EVTS[f.id]||[]).slice(0,5);
+  const counts={};tg.forEach(t=>counts[t.stage]=(counts[t.stage]||0)+1);
+  return `<div class="card" data-fid="${f.id}">
+    <h3>${esc(f.athlete_name)} <span style="color:var(--ink2);font-weight:400;font-size:12.5px">· class of ${esc(f.grad_year||'?')} · ${esc(f.position||'')}</span></h3>
+    <div class="meta">${tg.length} schools on the board · ${Object.entries(counts).map(([k,v])=>v+' '+(SLBL[k]||k).toLowerCase()).join(' · ')||'board empty'}
+      · <a href="client.html?fid=${f.id}" target="_blank">open their Vault</a></div>
+    ${tg.map(t=>`<div class="ov">
+      <b>${esc(schoolName(t.school_id))}</b>
+      <select data-astage="${t.id}" style="margin-left:6px;font-size:12px">${STAGES.map(([v,l])=>`<option value="${v}"${t.stage===v?' selected':''}>${l}</option>`).join('')}</select>
+      <label style="font-size:11.5px;margin-left:8px"><input type="checkbox" data-apin="${t.id}"${t.pinned?' checked':''}> pin</label>
+      <input data-anote="${t.id}" placeholder="Note the family sees (yours)" value="${esc(t.scott_note||'')}"
+        style="width:100%;margin-top:6px;padding:7px 9px;border:1px solid var(--line);border-radius:7px;font-size:12.5px;font-family:'Manrope'">
+      ${t.family_note?'<div class="who" style="margin-top:4px">Family: '+esc(t.family_note)+'</div>':''}
+    </div>`).join('')}
+    ${ev.length?'<div class="sec">Latest moves</div>'+ev.map(e=>`<div class="who" style="margin-bottom:3px">${esc(schoolName(e.school_id))}: ${esc(SLBL[e.from_stage]||e.from_stage||'added')} → ${esc(SLBL[e.to_stage]||e.to_stage)} · ${esc(e.actor_name||'')} · ${esc(String(e.at).slice(0,10))}</div>`).join(''):''}
+    <button class="go" data-seed="${f.id}" style="background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 12px;font-family:'Archivo';font-weight:700;font-size:12px;cursor:pointer;margin-top:8px">Seed / refresh season checklist</button>
+  </div>`;
+}
+
+function renderClients(){
+  $('clients').innerHTML=FAMS.map(clientCard).join('')||'<div class="hint">No consulting clients yet. Create the first one below.</div>';
+  document.querySelectorAll('[data-astage]').forEach(el=>el.addEventListener('change',async()=>{
+    await OSF.db.from('targets').update({stage:el.value}).eq('id',+el.dataset.astage);
+    await loadClients();renderClients();
+  }));
+  document.querySelectorAll('[data-apin]').forEach(el=>el.addEventListener('change',async()=>{
+    await OSF.db.from('targets').update({pinned:el.checked}).eq('id',+el.dataset.apin);
+  }));
+  document.querySelectorAll('[data-anote]').forEach(el=>el.addEventListener('change',async()=>{
+    await OSF.db.from('targets').update({scott_note:el.value.trim()||null}).eq('id',+el.dataset.anote);
+  }));
+  document.querySelectorAll('[data-seed]').forEach(el=>el.addEventListener('click',async()=>{
+    const {data,error}=await OSF.db.rpc('seed_vault_tasks',{fid:+el.dataset.seed});
+    el.textContent=error?('Failed: '+error.message):('Checklist ready ('+data+' items)');
+  }));
+}
+
+async function wireNewClient(){
+  $('ncForm').addEventListener('submit',async(e)=>{
+    e.preventDefault();
+    const f=e.target,msg=f.querySelector('.msg');
+    const em=f.pemail.value.trim().toLowerCase();
+    const {data:fam,error}=await OSF.db.from('families')
+      .insert({athlete_name:f.aname.value.trim(),grad_year:+f.gyear.value||null,position:f.pos.value.trim()||null,
+        parent_email:em||null}).select().single();
+    if(error){msg.textContent=error.message;msg.className='msg full err';return;}
+    await OSF.db.rpc('seed_vault_tasks',{fid:fam.id});
+    let linkNote='';
+    if(em){
+      // links the login AND grants the client role in one server-side call
+      const {data:lk,error:le}=await OSF.db.rpc('link_family_owner',{fid:fam.id,em});
+      if(le)linkNote=' Link failed: '+le.message;
+      else if(lk==='no_account')linkNote=' No account with that email yet — have them sign up, then re-enter the email here to link.';
+      else linkNote=' Family login linked with full client access.';
+    }
+    msg.textContent='Client created, checklist seeded.'+linkNote;msg.className='msg full ok';
+    f.reset();await loadClients();renderClients();
+  });
+}
+
+(async function(){
+  try{
+    await OSF.boot();
+    if(OSF.role!=='admin'){$('loading').textContent='Admin only.';return;}
+    if(!OSF.DATA.length)await OSF.loadSchools();
+    await loadAdminData();
+    await loadClients();
+    $('loading').style.display='none';$('app').style.display='block';
+    renderClients();
+    wireNewClient();
+    $('q').addEventListener('input',render);
+  }catch(e){$('loading').textContent='Could not load: '+e.message;}
+})();
+})();
+</script>
+</body>
+</html>

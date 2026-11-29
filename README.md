@@ -15,8 +15,23 @@ Built solo by Austin Brinker for Academic Athletes Consulting LLC, Sep–Nov 202
 | `src/roster-parser.js` | Runs inside a school's roster page and counts players by class (Fr/So/Jr/Sr/Gr) and position (G/F/C). Handles the three main college athletics site platforms, with fallbacks for custom layouts. |
 | `src/coach-sweep.js` | Compares each school's live staff page with the database and decides which changes are safe to apply: new coaches, departed coaches, corrected emails. |
 | `test/coach-sweep.test.js` | Tests for the sweep's safety rules. Run with `node --test`. |
+| `platform/` | The full production front end of the live site (see below). Code © Austin Brinker, built for Academic Athletes under exclusive license. Shown for review; no license to reuse is granted. |
 
-The full product (site, database schema, payments, member features) lives in a private repo owned by the client and is not included. No member data is in this repo.
+### `platform/`: the live product
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The family app: player profile, match engine, My list, Explore, roster openings, coach contacts, player card, Activity feed. |
+| `data-layer.js` | Loads schools, openings and coach contacts from Supabase and shapes them for the app. |
+| `athletic.js` | Athletic tier engine: rates a player from 5 (high-major D1) to 1 (developmental), using height norms measured from 103 college rosters (1,567 players). |
+| `auth.html` | Sign-up and sign-in for families and coaches, including coach invite links. |
+| `coach.html` | The coach side: athlete search, watchlist, in-app messages, staff admin for invites and approvals. |
+| `p.html` | Public share page for a player's profile (token-based). |
+| `admin.html`, `client.html`, `insights.html` | Staff tools: the War Room dashboard, the Client Vault, and a 2027 recruiting insights page. |
+| `logos.js` | Vetted map of 1,020 school marks, with a takedown process. |
+| `config.js` | Public Supabase URL and anon key. Access is enforced by row-level security in Postgres, not by hiding the key. |
+
+Database rules (row-level security policies and RPC functions), payment webhooks and all member data stay in Supabase and Stripe. They are not in this repo.
 
 ## How it works
 

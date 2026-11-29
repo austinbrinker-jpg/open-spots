@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Academic Athletes · Scouting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f3f5f9;--card:#fff;--navy:#12306b;--navy2:#0a1a3d;--gold:#D9BC6A;--golddark:#9A7B2D;--ink:#1c2430;--ink2:#4a5364;--line:#dfe4ee;--green:#1e7a4d;--greenbg:#e7f3ec;--amber:#8a6210;--amberbg:#faf3df;--red:#b3261e;--redbg:#fbeae9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px}
+  header{background:var(--navy);color:#fff;padding:13px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(8,15,33,.25)}
+  header .brand{font-family:'Archivo';font-weight:800;font-size:17px}
+  header .brand span{color:var(--gold)}
+  header .brand small{display:block;font:600 10px/1 'Manrope';letter-spacing:1.6px;text-transform:uppercase;color:#8b93a5;margin-top:3px}
+  header .sp{flex:1}
+  .hbtn{background:transparent;border:1px solid rgba(255,255,255,.25);color:#cfd6e4;border-radius:8px;padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Manrope';text-decoration:none}
+  .hbtn:hover{border-color:var(--gold);color:var(--gold)}
+  main{max-width:1180px;margin:0 auto;padding:22px 18px 80px}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(18,48,107,.07);margin-bottom:18px}
+  h2{font-family:'Archivo';font-size:20px;color:var(--navy);margin-bottom:6px}
+  .sub{color:var(--ink2);font-size:13.5px;line-height:1.5}
+  label{display:block;font:700 11px 'Manrope';letter-spacing:1px;text-transform:uppercase;color:var(--ink2);margin:0 0 5px}
+  input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:'Manrope',sans-serif;background:#fff;color:var(--ink)}
+  textarea{min-height:110px;resize:vertical}
+  .filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .filters .wide{grid-column:span 2}
+  .go{background:var(--navy);color:#fff;border:0;border-radius:9px;padding:10px 16px;font:700 14px 'Manrope';cursor:pointer}
+  .go:hover{filter:brightness(1.1)}
+  .ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);border-radius:9px;padding:9px 14px;font:700 13px 'Manrope';cursor:pointer}
+  .ghost.on{border-color:var(--gold);background:#fffaf0}
+  .tier{background:var(--navy);color:#fff;border-radius:12px;padding:10px 16px;margin:18px 0 14px;display:flex;align-items:center;gap:12px}
+  .tier h3{font-family:'Archivo';font-size:14px;letter-spacing:1px;text-transform:uppercase}
+  .tier .n{color:#cbd8f3;font-size:12.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .ath{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(18,48,107,.07);display:flex;gap:12px;transition:box-shadow .15s,transform .15s;cursor:pointer}
+  .ath:hover{box-shadow:0 12px 28px rgba(18,48,107,.15);transform:translateY(-2px)}
+  .ph{width:72px;height:72px;border-radius:12px;background:var(--navy2);color:var(--gold);display:flex;align-items:center;justify-content:center;font:800 22px 'Archivo';flex:none;overflow:hidden}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ath h4{font-family:'Archivo';font-size:16px;color:var(--navy);line-height:1.2}
+  .ath .m{color:var(--ink2);font-size:12.5px;margin-top:2px}
+  .ath .st{display:flex;gap:10px;margin-top:8px;font-size:12.5px}
+  .ath .st b{font-size:15px;color:var(--navy)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font:700 10.5px 'Manrope';letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--amberbg);color:var(--amber)}
+  .chip.g{background:var(--greenbg);color:var(--green)}
+  .chip.n{background:#e8eefc;color:#1d4ed8}
+  .chip.w{background:#fff3cd;color:#7a5a00}
+  .empty{color:var(--ink2);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+  /* modal */
+  .ov{position:fixed;inset:0;background:rgba(10,26,61,.55);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+  .ov.on{display:flex}
+  .md{background:#fff;border-radius:16px;max-width:860px;width:100%;padding:22px 24px;position:relative}
+  .md .x{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:24px;cursor:pointer;color:var(--ink2)}
+  .md .top{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  .md .ph{width:140px;height:140px;font-size:40px}
+  .md h2{font-size:26px}
+  .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:14px 0}
+  .kv div{background:var(--bg);border-radius:10px;padding:9px 11px}
+  .kv label{margin:0 0 2px}
+  .kv b{font-size:15px;color:var(--navy)}
+  .ev{background:#fffaf0;border:1px solid #f3e4b8;border-radius:10px;padding:10px 12px;margin:6px 0;font-size:13.5px}
+  .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .msg{font-size:13px;color:var(--ink2);margin-top:8px;min-height:18px}
+  .ok{color:var(--green)}.err{color:var(--red)}
+  .adm{border-left:4px solid var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .tmnote{color:#6b7790;font-size:11.5px;text-align:center;margin-top:30px}
+  @media(max-width:640px){.md .top{flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">ACADEMIC <span>ATHLETES</span><small>Scouting · <span id="hdrRole">coach</span></small></div>
+  <div class="sp"></div>
+  <a class="hbtn" href="/">Open Spots Finder</a>
+  <button class="hbtn" id="signOut">Sign out</button>
+</header>
+<main>
+  <div id="loading" class="pcard sub">Checking your access…</div>
+  <div id="apply" class="pcard" style="display:none">
+    <h2>Free scouting access for college coaches</h2>
+    <div class="sub">Search high-academic recruits who have opted in to be seen, watch their upcoming games, and message families directly. Free for coaches. If you were invited, use the email the invite was sent to and you are in immediately; otherwise our staff reviews requests within a day.</div>
+    <div class="filters" style="margin-top:14px">
+      <div class="wide"><label>Your name</label><input id="apName" placeholder="Coach first and last name"></div>
+      <div class="wide"><label>School / program</label><input id="apSchool" list="schoolList" placeholder="Start typing your school"><datalist id="schoolList"></datalist></div>
+      <div><label>Division</label><select id="apDiv"><option value="">Pick school first</option><option>NCAA D1</option><option>NCAA D2</option><option>NCAA D3</option><option>NAIA</option><option>JUCO</option><option>Other</option></select></div>
+      <div><label>Title</label><select id="apTitle"><option value="">Select…</option><option>Head Coach</option><option>Associate Head Coach</option><option>Assistant Coach</option><option>Director of Basketball Operations</option><option>Recruiting Coordinator</option><option>Graduate Assistant</option><option>Video Coordinator</option><option>Other</option></select></div>
+    </div>
+    <div class="acts"><button class="go" id="apBtn">Request access</button></div>
+    <div class="msg" id="apMsg"></div>
+  </div>
+  <div id="pending" class="pcard" style="display:none">
+    <h2>Thanks, you're in the queue</h2>
+    <div class="sub" id="pendingSub">Your request is with our staff. You'll get access as soon as it's reviewed, usually within a day. Already approved? Refresh this page.</div>
+  </div>
+
+  <div id="dash" style="display:none">
+    <div id="adminBox" class="pcard adm" style="display:none">
+      <h2>Staff: coach requests</h2>
+      <div class="sub">Coaches you invite below are approved the moment they sign up. Anyone else who signs up as a coach lands here for a one-click review.</div>
+      <div id="coachReqs" style="margin-top:10px"></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:240px"><label>Grant coach access by email</label><input id="grantEmail" placeholder="coach@school.edu"></div>
+        <button class="ghost" id="grantBtn">Grant</button><span class="msg" id="grantMsg"></span>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:200px"><label>Coach email (gets instant access)</label><input id="invEmail" placeholder="coach@harvard.edu"></div>
+        <div style="flex:1;min-width:200px"><label>Their school</label><input id="invSchool" list="schoolList2" placeholder="e.g. Harvard University"><datalist id="schoolList2"></datalist></div>
+        <button class="ghost" id="invBtn">Make invite link</button>
+      </div>
+      <div class="msg" id="invOut" style="word-break:break-all"></div>
+    </div>
+
+    <div class="pcard">
+      <h2 id="dashTitle">Recruits who want to be found</h2>
+      <div class="sub">Every athlete here turned on "share with college coaches." Opening a profile records a view the family can see. Messages reach the family in their Activity feed; they reply to your email.</div>
+      <div class="filters" style="margin-top:14px">
+        <div class="wide"><label>Search</label><input id="fQ" placeholder="Name, high school, club, hometown"></div>
+        <div><label>Class</label><select id="fYear"><option value="">Any</option></select></div>
+        <div><label>Position</label><select id="fPos"><option value="">Any</option><option value="g">Guard</option><option value="f">Forward</option><option value="c">Center</option></select></div>
+        <div><label>Min height</label><select id="fHt"><option value="">Any</option><option value="70">5'10"</option><option value="72">6'0"</option><option value="74">6'2"</option><option value="76">6'4"</option><option value="78">6'6"</option><option value="80">6'8"</option></select></div>
+        <div><label>Min GPA</label><select id="fGpa"><option value="">Any</option><option value="3">3.0</option><option value="3.3">3.3</option><option value="3.5">3.5</option><option value="3.7">3.7</option><option value="3.9">3.9</option></select></div>
+        <div><label>Min SAT</label><select id="fSat"><option value="">Any</option><option value="1200">1200</option><option value="1300">1300</option><option value="1400">1400</option><option value="1500">1500</option></select></div>
+        <div><label>State</label><select id="fSt"><option value="">Any</option></select></div>
+        <div><label>Wants</label><select id="fDiv"><option value="">Any level</option><option value="NCAA D1">D1</option><option value="NCAA D2">D2</option><option value="NCAA D3">D3</option></select></div>
+        <div><label>Sort</label><select id="fSort"><option value="new">Newest</option><option value="gpa">GPA</option><option value="sat">SAT</option><option value="ppg">PPG</option><option value="ht">Height</option></select></div>
+      </div>
+      <div class="acts">
+        <button class="ghost" id="fWatch">★ My watchlist</button>
+        <button class="ghost" id="fFilm">Has film</button>
+        <button class="ghost" id="fEvents">Playing soon</button>
+        <button class="ghost" id="fClear">Clear</button>
+      </div>
+    </div>
+
+    <div class="tier"><h3>Recruits</h3><span class="n" id="count"></span></div>
+    <div class="grid" id="list"></div>
+  </div>
+  <div class="tmnote">Athlete information is shared with the consent of the athlete's family and is for college recruiting use only. Academic Athletes is not affiliated with or endorsed by any school.</div>
+</main>
+
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data-layer.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const AS_COACH=new URLSearchParams(location.search).get('as')==='coach';
+const isAdmin=()=>OSF.role==='admin'&&!AS_COACH;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hgt=n=>n?Math.floor(n/12)+"'"+(n%12)+'"':'—';
+const POS={g:'Guard',f:'Forward',c:'Center'};
+const HON=['','All-league / all-conference','All-county / all-district','All-state or better'];
+const CIR=['','National circuit','Shoe circuit (EYBL / 3SSB / UA)'];
+const CON=['','Coach contact','D1 coach contact'];
+let ME=null, ROWS=[], WATCH=new Set(), VIEWED=new Set(), PHOTOS={}, FLAGS={}, F={watch:false,film:false,events:false};
+
+function coachLabel(){
+  if(isAdmin()&&!(ME&&ME.status==='approved'))return 'Academic Athletes staff';
+  if(AS_COACH&&!ME)return 'Preview Coach (Preview University)';
+  return ME?(ME.name+' ('+(ME.title?ME.title+', ':'')+ME.school_name+')'):'A college coach';
+}
+function upcoming(d){const evs=(d.evs||[]).filter(e=>e.n||e.d);const today=new Date().toISOString().slice(0,10);return evs.filter(e=>!e.d||e.d>=today);}
+function fmtEv(e){const fd=d=>{if(!d)return '';const a=d.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+a[1]-1]+' '+(+a[2]);};const ft=s=>{if(!s)return '';const a=s.split(':');let h=+a[0];const mi=+a[1]||0;const ap=h>=12?'PM':'AM';h=h%12||12;return h+(mi?':'+String(mi).padStart(2,'0'):'')+' '+ap;};return [e.n,[fd(e.d),ft(e.t)].filter(Boolean).join(' '),e.l].filter(Boolean).join(' · ');}
+
+async function photoUrl(path){
+  if(!path)return null;if(PHOTOS[path]!==undefined)return PHOTOS[path];
+  try{const {data}=await OSF.db.storage.from('athlete-photos').createSignedUrl(path,3600);PHOTOS[path]=data&&data.signedUrl||null;}
+  catch(e){try{PHOTOS[path]=OSF.db.storage.from('athlete-photos').getPublicUrl(path).data.publicUrl;}catch(e2){PHOTOS[path]=null;}}
+  return PHOTOS[path];
+}
+
+function card(r){
+  const d=r.data||{};const name=[d.first,d.last].filter(Boolean).join(' ')||'Athlete';
+  const ini=((d.first||'')[0]||'')+((d.last||'')[0]||'');
+  const ev=upcoming(d).length;
+  return `<div class="ath" data-uid="${r.user_id}">
+    <div class="ph" data-ph="${esc(r.photo_path||'')}">${esc(ini.toUpperCase())}</div>
+    <div style="flex:1;min-width:0">
+      <h4>${esc(name)} ${WATCH.has(r.user_id)?'<span style="color:var(--golddark)">★</span>':''}</h4>
+      <div class="m">Class of ${esc(d.year||'—')} · ${POS[d.pos]||'—'} · ${hgt(d.hIn)}${d.st?' · '+esc(d.st):''}</div>
+      <div class="m">${esc([d.hs,d.club].filter(Boolean).join(' · ')||'')}</div>
+      <div class="st"><span><b>${esc(d.ppg??'—')}</b> ppg</span><span><b>${esc(d.rpg??'—')}</b> rpg</span><span><b>${esc(d.apg??'—')}</b> apg</span><span><b>${esc(d.gpa??'—')}</b> gpa</span>${d.sat?`<span><b>${esc(d.sat)}</b> sat</span>`:d.act?`<span><b>${esc(d.act)}</b> act</span>`:''}</div>
+      <div class="chips">${r.endorsed?'<span class="chip g">★ Staff endorsed</span>':''}${ev?`<span class="chip w">${ev} upcoming game${ev>1?'s':''}</span>`:''}${d.film?'<span class="chip n">Film</span>':''}${(d.divs||[]).map(x=>`<span class="chip">${esc(x.replace('NCAA ',''))}</span>`).join('')}${VIEWED.has(r.user_id)?'<span class="chip" style="background:#eee;color:#666">Viewed</span>':''}</div>
+    </div></div>`;
+}
+
+function filtered(){
+  const q=($('fQ').value||'').toLowerCase().trim();const yr=$('fYear').value,pos=$('fPos').value,ht=+$('fHt').value||0,gpa=+$('fGpa').value||0,sat=+$('fSat').value||0,st=$('fSt').value,dv=$('fDiv').value,sort=$('fSort').value;
+  let rows=ROWS.filter(r=>{const d=r.data||{};
+    if(q&&![d.first,d.last,d.hs,d.club,d.town].filter(Boolean).join(' ').toLowerCase().includes(q))return false;
+    if(yr&&String(d.year)!==yr)return false;if(pos&&d.pos!==pos)return false;if(ht&&!(+d.hIn>=ht))return false;
+    if(gpa&&!(+d.gpa>=gpa))return false;if(sat&&!(+d.sat>=sat))return false;if(st&&d.st!==st)return false;
+    if(dv&&!(d.divs||[]).includes(dv))return false;
+    if(F.watch&&!WATCH.has(r.user_id))return false;if(F.film&&!d.film)return false;if(F.events&&!upcoming(d).length)return false;
+    return true;});
+  const k={gpa:r=>+(r.data||{}).gpa||0,sat:r=>+(r.data||{}).sat||0,ppg:r=>+(r.data||{}).ppg||0,ht:r=>+(r.data||{}).hIn||0,new:r=>Date.parse(r.updated_at||0)||0}[sort];
+  rows.sort((a,b)=>k(b)-k(a));return rows;
+}
+async function render(){
+  const rows=filtered();$('count').textContent=rows.length+' of '+ROWS.length+' shared profiles';
+  $('list').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">No recruits match these filters yet.</div>';
+  $('list').querySelectorAll('.ath').forEach(el=>el.addEventListener('click',()=>openProfile(el.dataset.uid)));
+  for(const el of $('list').querySelectorAll('.ph[data-ph]')){const p=el.dataset.ph;if(!p)continue;const u=await photoUrl(p);if(u)el.innerHTML=`<img src="${u}" alt="">`;}
+}
+
+async function logView(uid,label){
+  try{await OSF.db.from('profile_views').insert({athlete_id:uid,viewer_id:OSF.session.user.id,viewer_label:label});}catch(e){}
+}
+
+async function openProfile(uid){
+  const r=ROWS.find(x=>x.user_id===uid);if(!r)return;const d=r.data||{};const name=[d.first,d.last].filter(Boolean).join(' ')||'Athlete';
+  if(!VIEWED.has(uid)){VIEWED.add(uid);logView(uid,coachLabel()+' viewed your profile');}
+  const evs=upcoming(d);const u=await photoUrl(r.photo_path);
+  const fl=FLAGS[uid]||{};
+  $('md').innerHTML=`<button class="x" id="mdX">×</button>
+    <div class="top"><div class="ph">${u?`<img src="${u}" alt="">`:esc(((d.first||'')[0]||'')+((d.last||'')[0]||'')).toUpperCase()}</div>
+      <div style="flex:1;min-width:240px"><h2>${esc(name)}</h2>
+        <div class="sub"><b>Class of ${esc(d.year||'—')}</b> · ${POS[d.pos]||'—'} · ${hgt(d.hIn)}</div>
+        <div class="sub">${esc([d.hs,d.town].filter(Boolean).join(' · '))}${d.club?'<br>Club: '+esc(d.club):''}</div>
+        <div class="chips">${r.endorsed?'<span class="chip g">★ Staff endorsed</span>':''}${(d.divs||[]).map(x=>`<span class="chip">${esc(x.replace('NCAA ',''))}</span>`).join('')}${d.major?`<span class="chip n">${esc(d.major)}</span>`:''}</div>
+      </div></div>
+    <div class="kv">
+      <div><label>PPG</label><b>${esc(d.ppg??'—')}</b></div><div><label>RPG</label><b>${esc(d.rpg??'—')}</b></div><div><label>APG</label><b>${esc(d.apg??'—')}</b></div>
+      <div><label>GPA</label><b>${esc(d.gpa??'—')}${d.gpaW?' / '+esc(d.gpaW)+' w':''}</b></div>
+      <div><label>${d.sat?'SAT':'ACT'}</label><b>${esc(d.sat||d.act||'—')}</b></div>
+      <div><label>Team record</label><b>${d.recW!=null?esc(d.recW)+'–'+esc(d.recL):'—'}${d.starter?' · starter':''}</b></div>
+      <div><label>Level</label><b>${esc(d.clsLabel||'—')}</b></div>
+      <div><label>Honors</label><b>${esc(HON[+d.honors||0]||'—')}</b></div>
+      <div><label>Circuit</label><b>${esc(CIR[+d.circuit||0]||'—')}</b></div>
+      <div><label>Rigor</label><b>${esc(d.rigor||'—')}</b></div>
+    </div>
+    ${d.film?`<div class="sub"><b>Film:</b> <a href="${esc(d.film)}" target="_blank" rel="noopener">${esc(d.film)}</a></div>`:''}
+    ${d.notes?`<div class="sub" style="margin-top:8px"><b>From the family:</b> ${esc(d.notes)}</div>`:''}
+    <h2 style="font-size:16px;margin-top:16px">Upcoming games & tournaments</h2>
+    ${evs.length?evs.map(e=>`<div class="ev">${esc(fmtEv(e))}</div>`).join(''):'<div class="sub">Nothing listed yet.</div>'}
+    <div class="acts">
+      <button class="ghost ${WATCH.has(uid)?'on':''}" id="mdWatch">${WATCH.has(uid)?'★ On your watchlist':'☆ Add to watchlist'}</button>
+      <button class="go" id="mdMsgBtn">Message the family</button>
+    </div>
+    <div id="mdMsg" style="display:none;margin-top:12px">
+      <label>Your message (the family sees your name, school, and email, and replies by email)</label>
+      <textarea id="mdBody" placeholder="Hi ${esc(d.first||'')}, I coach at ${esc(ME?ME.school_name:'')} and your profile caught my eye. Would love to see you play at ${esc(evs[0]?evs[0].n:'your next event')}…"></textarea>
+      <div class="acts"><button class="go" id="mdSend">Send</button><button class="ghost" id="mdCancel">Cancel</button></div>
+    </div>
+    <div class="msg" id="mdNote"></div>
+    ${isAdmin()?`<div class="pcard adm" style="margin-top:16px;margin-bottom:0"><h2 style="font-size:15px">Staff only</h2>
+      <div class="filters"><div><label>Outreach</label><select id="adPri"><option value="">—</option><option value="reach" ${fl.priority==='reach'?'selected':''}>Reach out</option></select></div>
+      <div class="wide"><label>Note</label><input id="adNote" value="${esc(fl.note||'')}"></div>
+      <div><label>Endorsed</label><select id="adEnd"><option value="0" ${!r.endorsed?'selected':''}>No</option><option value="1" ${r.endorsed?'selected':''}>Yes ★</option></select></div></div>
+      <div class="acts"><button class="ghost" id="adSave">Save</button><span class="msg" id="adMsg"></span></div></div>`:''}`;
+  $('ov').classList.add('on');
+  $('mdX').onclick=()=>$('ov').classList.remove('on');
+  $('mdWatch').onclick=async()=>{const b=$('mdWatch');b.disabled=true;try{
+    if(WATCH.has(uid)){await OSF.db.from('coach_watchlist').delete().eq('coach_id',OSF.session.user.id).eq('athlete_id',uid);WATCH.delete(uid);b.className='ghost';b.textContent='☆ Add to watchlist';}
+    else{const {error}=await OSF.db.from('coach_watchlist').insert({coach_id:OSF.session.user.id,athlete_id:uid});if(error)throw error;WATCH.add(uid);b.className='ghost on';b.textContent='★ On your watchlist';logView(uid,coachLabel()+' added you to their watchlist');}
+    render();}catch(e){$('mdNote').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';}b.disabled=false;};
+  $('mdMsgBtn').onclick=()=>{$('mdMsg').style.display='block';$('mdBody').focus();};
+  $('mdCancel').onclick=()=>{$('mdMsg').style.display='none';};
+  $('mdSend').onclick=async()=>{const body=$('mdBody').value.trim();if(body.length<10){$('mdNote').innerHTML='<span class="err">Write a little more than that.</span>';return;}
+    $('mdSend').disabled=true;try{const {error}=await OSF.db.from('coach_messages').insert({coach_id:OSF.session.user.id,athlete_id:uid,coach_label:coachLabel(),coach_email:OSF.session.user.email,body});if(error)throw error;
+      logView(uid,coachLabel()+' sent you a message');$('mdMsg').style.display='none';$('mdNote').innerHTML='<span class="ok">Sent. The family will see it in their Activity feed and can reply to '+esc(OSF.session.user.email)+'.</span>';}
+    catch(e){$('mdNote').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';}$('mdSend').disabled=false;};
+  if($('adSave'))$('adSave').onclick=async()=>{try{const pri=$('adPri').value||null,note=$('adNote').value.trim()||null,end=$('adEnd').value==='1';
+      if(pri||note){await OSF.db.from('athlete_flags').upsert({athlete_id:uid,priority:pri,note},{onConflict:'athlete_id'});}else{await OSF.db.from('athlete_flags').delete().eq('athlete_id',uid);}
+      FLAGS[uid]={priority:pri,note};
+      if(end!==!!r.endorsed){const {error}=await OSF.db.from('athlete_profiles').update({endorsed:end}).eq('user_id',uid);if(error)throw error;r.endorsed=end;}
+      $('adMsg').innerHTML='<span class="ok">Saved</span>';render();}catch(e){$('adMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';}};
+}
+
+async function loadAll(){
+  const {data,error}=await OSF.db.from('athlete_profiles').select('user_id,email,data,photo_path,share_consent,endorsed,updated_at').order('updated_at',{ascending:false});
+  if(error)throw error;
+  ROWS=(data||[]).filter(r=>r.share_consent||isAdmin()).filter(r=>r.data&&(r.data.first||r.data.last));
+  const w=await OSF.db.from('coach_watchlist').select('athlete_id').eq('coach_id',OSF.session.user.id);WATCH=new Set((w.data||[]).map(x=>x.athlete_id));
+  const v=await OSF.db.from('profile_views').select('athlete_id').eq('viewer_id',OSF.session.user.id);VIEWED=new Set((v.data||[]).map(x=>x.athlete_id));
+  if(isAdmin()){const f=await OSF.db.from('athlete_flags').select('athlete_id,priority,note');(f.data||[]).forEach(x=>FLAGS[x.athlete_id]=x);}
+  const years=[...new Set(ROWS.map(r=>String((r.data||{}).year||'')).filter(Boolean))].sort();$('fYear').innerHTML='<option value="">Any</option>'+years.map(y=>`<option>${esc(y)}</option>`).join('');
+  const sts=[...new Set(ROWS.map(r=>(r.data||{}).st).filter(Boolean))].sort();$('fSt').innerHTML='<option value="">Any</option>'+sts.map(s=>`<option>${esc(s)}</option>`).join('');
+  ['fQ','fYear','fPos','fHt','fGpa','fSat','fSt','fDiv','fSort'].forEach(id=>$(id).addEventListener('input',render));
+  [['fWatch','watch'],['fFilm','film'],['fEvents','events']].forEach(([id,k])=>$(id).addEventListener('click',()=>{F[k]=!F[k];$(id).classList.toggle('on',F[k]);render();}));
+  $('fClear').addEventListener('click',()=>{['fQ','fYear','fPos','fHt','fGpa','fSat','fSt','fDiv'].forEach(id=>$(id).value='');F={watch:false,film:false,events:false};['fWatch','fFilm','fEvents'].forEach(id=>$(id).classList.remove('on'));render();});
+  render();
+}
+
+async function loadAdmin(){
+  $('adminBox').style.display='block';
+  if(!window.__SCH2){try{const {data}=await OSF.db.from('schools').select('id,name,division').order('name');window.__SCH2=data||[];$('schoolList2').innerHTML=window.__SCH2.map(s=>`<option value="${esc(s.name)}">`).join('');}catch(e){}}
+  $('invBtn').onclick=async()=>{const em=$('invEmail').value.trim().toLowerCase(),sc=$('invSchool').value.trim();if(!em||!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){$('invOut').innerHTML='<span class="err">Enter the coach\'s email.</span>';return;}const m=(window.__SCH2||[]).find(s=>s.name.toLowerCase()===sc.toLowerCase());$('invOut').textContent='…';try{const {error}=await OSF.db.from('coach_invites').upsert({email:em,school_name:sc||null,school_id:m?m.id:null,division:m&&m.division||null,created_by:OSF.session.user.id},{onConflict:'email'});if(error)throw error;const url=location.origin+'/auth.html?next=coach&email='+encodeURIComponent(em)+(sc?'&school='+encodeURIComponent(sc):'');$('invOut').innerHTML='<b>'+esc(url)+'</b> <button class="ghost" id="invCopy" style="padding:4px 10px">Copy</button><div class="sub">'+esc(em)+' is pre-approved. When they create an account with that email they are in immediately.</div>';$('invCopy').onclick=()=>{navigator.clipboard.writeText(url).then(()=>{$('invCopy').textContent='Copied';});};}catch(e){$('invOut').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';}};
+  const {data}=await OSF.db.from('coaches').select('user_id,name,email,school_name,division,title,status,edu,plan,trial_ends_at,created_at').order('created_at',{ascending:false});
+  const rows=(data||[]);
+  const pend=rows.filter(r=>r.status==='pending');
+  $('coachReqs').innerHTML=(pend.length?'<table><tr><th>Coach</th><th>School</th><th>Email</th><th></th></tr>'+pend.map(r=>`<tr><td>${esc(r.name)}<br><span class="sub">${esc(r.title||'')}</span></td><td>${esc(r.school_name)}</td><td>${esc(r.email)}</td><td style="white-space:nowrap"><button class="ghost" data-ok="${r.user_id}">Approve</button> <button class="ghost" data-no="${r.user_id}">Reject</button></td></tr>`).join('')+'</table>':'<div class="sub">No pending requests.</div>')
+    +`<div class="sub" style="margin-top:8px">${rows.filter(r=>r.status==='approved').length} approved coaches · ${rows.filter(r=>r.edu).length} verified .edu</div>`
+    +(rows.filter(r=>r.status==='approved').length?'<table style="margin-top:8px"><tr><th>Coach</th><th>School</th><th>Plan</th><th></th></tr>'+rows.filter(r=>r.status==='approved').map(r=>`<tr><td>${esc(r.name)}<br><span class="sub">${esc(r.title||'')}</span></td><td>${esc(r.school_name)}${r.division?' · '+esc(r.division):''}</td><td>${esc(r.plan)}${r.plan==='trial'&&r.trial_ends_at?'<br><span class="sub">ends '+new Date(r.trial_ends_at).toLocaleDateString()+'</span>':''}</td><td style="white-space:nowrap"><button class="ghost" data-plan="paid" data-u="${r.user_id}">Mark paid</button> <button class="ghost" data-plan="comp" data-u="${r.user_id}">Comp</button></td></tr>`).join('')+'</table>':'');
+  $('coachReqs').querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;try{const {error}=await OSF.db.rpc('set_coach_plan',{p_user:b.dataset.u,p_plan:b.dataset.plan});if(error)throw error;loadAdmin();}catch(e){alert(e.message||e);b.disabled=false;}}));
+  $('coachReqs').querySelectorAll('[data-ok],[data-no]').forEach(b=>b.addEventListener('click',async()=>{b.disabled=true;const ok=!!b.dataset.ok;const uid=b.dataset.ok||b.dataset.no;try{const {error}=await OSF.db.rpc('review_coach',{p_user:uid,p_approve:ok});if(error)throw error;loadAdmin();}catch(e){alert(e.message||e);b.disabled=false;}}));
+  $('grantBtn').onclick=async()=>{const em=$('grantEmail').value.trim();if(!em)return;$('grantMsg').textContent='…';try{const {error}=await OSF.db.rpc('set_user_role',{em,r:'coach'});if(error)throw error;$('grantMsg').innerHTML='<span class="ok">Granted</span>';}catch(e){$('grantMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';}};
+}
+
+async function showApply(){
+  $('loading').style.display='none';$('apply').style.display='block';
+  try{const {data}=await OSF.db.from('schools').select('id,name,division').order('name');window.__SCH=data||[];$('apSchool').addEventListener('input',()=>{const m=(window.__SCH||[]).find(s=>s.name.toLowerCase()===$('apSchool').value.trim().toLowerCase());if(m&&m.division)$('apDiv').value=m.division;});$('schoolList').innerHTML=(data||[]).map(s=>`<option value="${esc(s.name)}">`).join('');}catch(e){}
+  const saved=JSON.parse(localStorage.getItem('coach_apply')||'null');if(saved){$('apName').value=saved.name||'';$('apSchool').value=saved.school||'';$('apTitle').value=saved.title||'';$('apDiv').value=saved.division||'';}
+  $('apBtn').onclick=async()=>{const name=$('apName').value.trim(),school=$('apSchool').value.trim(),title=$('apTitle').value.trim(),division=$('apDiv').value;
+    if(!name||!school||!title||!division){$('apMsg').innerHTML='<span class="err">Name, school, division and title are all required.</span>';return;}
+    const m=(window.__SCH||[]).find(s=>s.name.toLowerCase()===school.toLowerCase());
+    $('apBtn').disabled=true;try{const {data,error}=await OSF.db.rpc('apply_coach',{p_name:name,p_school_name:school,p_school_id:m?m.id:null,p_title:title,p_division:division});if(error)throw error;localStorage.removeItem('coach_apply');
+      if(data==='approved'){location.reload();}else{$('apply').style.display='none';$('pending').style.display='block';}}
+    catch(e){$('apMsg').innerHTML='<span class="err">'+esc(e.message||e)+'</span>';$('apBtn').disabled=false;}};
+}
+
+(async function(){
+  $('signOut').onclick=async()=>{await OSF.signOut();location.href='/auth.html';};
+  try{
+    await OSF.boot();
+    if(!OSF.session){location.href='/auth.html?next=coach';return;}
+    // a coach who just confirmed their email arrives here with the application saved locally
+    const saved=JSON.parse(localStorage.getItem('coach_apply')||'null');
+    if(saved&&OSF.role!=='coach'&&OSF.role!=='admin'){try{const m=null;const {data}=await OSF.db.rpc('apply_coach',{p_name:saved.name,p_school_name:saved.school,p_school_id:saved.school_id||null,p_title:saved.title||'',p_division:saved.division||null});localStorage.removeItem('coach_apply');if(data==='approved'){await OSF.loadRole();}}catch(e){}}
+    try{const {data}=await OSF.db.from('coaches').select('*').eq('user_id',OSF.session.user.id).maybeSingle();ME=data||null;}catch(e){}
+    $('hdrRole').textContent=isAdmin()?'admin':AS_COACH?'coach preview':(ME?(ME.school_name+(ME.division?' · '+ME.division:'')):'coach');
+    if(OSF.role==='admin'||(OSF.role==='coach'&&(!ME||ME.status!=='rejected'))){
+      $('loading').style.display='none';$('dash').style.display='block';
+      if(isAdmin())loadAdmin();
+      if(OSF.role==='admin'){const l=document.createElement('a');l.className='hbtn';l.href=AS_COACH?'/coach.html':'/coach.html?as=coach';l.textContent=AS_COACH?'Back to staff view':'View as a coach';$('signOut').before(l);}
+      await loadAll();
+    }else if(ME&&ME.status==='pending'){$('loading').style.display='none';$('pending').style.display='block';}
+    else if(ME&&ME.status==='rejected'){$('loading').innerHTML='This account was not approved for scouting access. Email info@academicathletes.com if you think that\'s a mistake.';}
+    else{showApply();}
+  }catch(e){$('loading').innerHTML='Could not load scouting: '+esc(e.message||e);}
+})();
+</script>
+</body>
+</html>

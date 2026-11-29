@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Athletes · Open Spots Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f5f9; --card:#fff; --navy:#12306b; --navy2:#0a1a3d; --gold:#D9BC6A; --golddark:#9A7B2D;
+    --ink:#1c2430; --ink2:#4a5364; --line:#dfe4ee; --green:#1e7a4d; --greenbg:#e7f3ec;
+    --amber:#8a6210; --amberbg:#faf3df; --red:#b3261e; --redbg:#fbeae9; --graybg:#eeeeea;
+    --blue:#1d4ed8; --bluebg:#e8eefc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:'Manrope',sans-serif;font-size:15px}
+  header{background:var(--navy);color:#fff;padding:13px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+    position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(8,15,33,.25)}
+  header .brand{font-family:'Archivo';font-weight:800;font-size:17px;letter-spacing:-.2px}
+  header .brand span{color:var(--gold)}
+  nav{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+  nav button{background:transparent;border:0;color:#b9c0cc;font-family:'Archivo';font-weight:700;font-size:13px;
+    padding:8px 14px;border-radius:8px;cursor:pointer;letter-spacing:.4px;transition:all .15s}
+  nav button.on{background:rgba(217,188,106,.16);color:var(--gold)}
+  nav button:hover{color:#fff}
+  .hbtn{background:transparent;border:1px solid rgba(255,255,255,.25);color:#cfd6e4;border-radius:8px;
+    padding:7px 13px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Manrope'}
+  .hbtn:hover{border-color:var(--gold);color:var(--gold)}
+  main{max-width:1180px;margin:0 auto;padding:24px 18px 80px}
+  .tab{display:none}.tab.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .hero{background:linear-gradient(135deg,var(--navy) 0%,#0a1a3d 100%);color:#fff;border-radius:16px;
+    padding:22px 24px;margin-bottom:20px;position:relative;overflow:hidden}
+  .hero::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(217,188,106,.18),transparent 70%)}
+  .hero h1{font-family:'Archivo';font-weight:800;font-size:22px;letter-spacing:-.3px}
+  .hero .sum{color:#c7cede;font-size:14px;margin-top:7px;line-height:1.6;max-width:760px}
+  .hero .sum b{color:var(--gold)}
+  .hero .actions{margin-top:13px;display:flex;gap:9px;flex-wrap:wrap}
+  .hero .actions button{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);color:#e7ebf4;
+    border-radius:8px;padding:7px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'Manrope'}
+  .hero .actions button:hover{border-color:var(--gold);color:var(--gold)}
+
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-width:680px;margin:0 auto}
+  .pcard h2{font-family:'Archivo';font-weight:800;font-size:20px;color:var(--navy)}
+  .pcard .sub{color:var(--ink2);font-size:13.5px;margin:6px 0 20px;line-height:1.55}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pgrid .full{grid-column:1/-1}
+  .pcard label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--ink2);margin-bottom:5px}
+  .pcard input,.pcard select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;
+    font-size:14.5px;font-family:'Manrope';background:#fff;color:var(--ink)}
+  .pcard input:focus,.pcard select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,188,106,.22)}
+  .chips-pick{display:flex;flex-wrap:wrap;gap:7px}
+  .pick{border:1.5px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 14px;
+    font-size:13px;font-weight:600;cursor:pointer;font-family:'Manrope';transition:all .12s}
+  .pick.sel{background:var(--navy);border-color:var(--navy);color:var(--gold)}
+  .go{width:100%;margin-top:20px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;
+    font-family:'Archivo';font-weight:700;font-size:15px;cursor:pointer;letter-spacing:.3px}
+  .go:hover{background:var(--navy2)}
+
+  .tier{margin:38px 0 14px;display:flex;align-items:baseline;gap:12px;padding:12px 16px;border-radius:12px}
+  .tier h2{font-family:'Archivo';font-weight:800;font-size:17px;letter-spacing:1.6px;text-transform:uppercase}
+  .tier .n{font-size:13px;opacity:.85}
+  .tier .bar{flex:1;height:6px;border-radius:3px}
+  .t-high{background:var(--redbg)}.t-high h2,.t-high .n{color:var(--red)}.t-high .bar{background:var(--red)}
+  .t-reach{background:var(--amberbg)}.t-reach h2,.t-reach .n{color:var(--amber)}.t-reach .bar{background:var(--amber)}
+  .t-target{background:#f5edd7}.t-target h2,.t-target .n{color:var(--golddark)}.t-target .bar{background:var(--golddark)}
+  .t-likely{background:var(--greenbg)}.t-likely h2,.t-likely .n{color:var(--green)}.t-likely .bar{background:var(--green)}
+
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+  .school{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;
+    transition:box-shadow .15s,transform .15s;position:relative}
+  .school:hover{box-shadow:0 6px 22px rgba(14,23,48,.09);transform:translateY(-1px)}
+  #tg3 .school{border-left:5px solid var(--red)}
+  #tg2 .school{border-left:5px solid var(--amber)}
+  #tg1 .school{border-left:5px solid var(--golddark)}
+  #tg0 .school{border-left:5px solid var(--green)}
+  .stop{display:flex;gap:12px;align-items:flex-start}
+  .stop .tx{flex:1;min-width:0}
+  .school h3{font-family:'Archivo';font-weight:700;font-size:15.5px;color:var(--navy);line-height:1.3}
+  .school .meta{color:var(--ink2);font-size:12.5px;margin:3px 0 8px}
+  .ring{width:52px;height:52px;flex:none}
+  .ring text{font-family:'Archivo';font-weight:800;font-size:15px;fill:var(--navy)}
+  .chip{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+    border-radius:6px;padding:4px 10px;margin:0 5px 5px 0}
+  .c-likely{background:var(--greenbg);color:var(--green)}
+  .c-target{background:#f5edd7;color:var(--golddark)}
+  .c-reach{background:var(--amberbg);color:var(--amber)}
+  .c-high{background:var(--redbg);color:var(--red)}
+  .c-dim{background:var(--graybg);color:var(--ink2)}
+  .why{background:var(--bg);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.8px}
+  .why li{list-style:none;padding:2.5px 0 2.5px 18px;position:relative;line-height:1.45;color:var(--ink)}
+  .why li::before{content:'';position:absolute;left:3px;top:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .kv{font-size:12.3px;color:var(--ink2);line-height:1.55}
+  .kv b{color:var(--ink);font-weight:600}
+  .note{font-size:11.3px;color:var(--ink2);border-top:1px solid var(--line);margin-top:9px;padding-top:8px;line-height:1.5}
+
+  .filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+  .filters label{display:block;font-size:10.5px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    color:var(--ink2);margin-bottom:5px}
+  .filters select,.filters input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;
+    font-size:14px;font-family:'Manrope';background:#fff;color:var(--ink)}
+  .count{color:var(--ink2);font-size:13px;margin-bottom:12px}
+  .banner{background:var(--amberbg);border:1px solid #e5d3a1;color:var(--amber);border-radius:11px;
+    padding:11px 15px;font-size:13px;margin-bottom:16px;line-height:1.5}
+  .loadwrap{text-align:center;padding:90px 20px;color:var(--ink2)}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;
+    color:var(--ink2);font-size:13.5px;grid-column:1/-1}
+  .foot{text-align:center;color:var(--ink2);font-size:11.5px;margin-top:44px;line-height:1.6}
+  /* ---- free preview / paywall tease ---- */
+  .pv-hero{background:linear-gradient(135deg,var(--navy) 0%,#1a2647 100%);color:#fff;border-radius:16px;padding:26px 26px;margin-bottom:18px}
+  .pv-hero h1{font-family:'Archivo';font-weight:800;font-size:24px;letter-spacing:-.3px}
+  .pv-hero p{color:#c7cede;font-size:14px;margin-top:8px;max-width:720px;line-height:1.6}
+  .pv-hero b{color:var(--gold)}
+  .pv-badge{display:inline-block;background:rgba(217,188,106,.16);color:var(--gold);font-family:'Archivo';font-weight:800;
+    font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;border-radius:6px;padding:4px 10px;margin-bottom:10px}
+  .pv-lockwrap{position:relative;margin-top:14px}
+  .pv-blur{filter:blur(7px);pointer-events:none;user-select:none;opacity:.75}
+  .pv-fade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,246,243,0) 0%,rgba(247,246,243,.55) 30%,rgba(247,246,243,.97) 75%)}
+  .pv-cta{position:absolute;left:50%;top:44%;transform:translateX(-50%);width:min(480px,92%);
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;text-align:center;
+    box-shadow:0 18px 60px rgba(14,23,48,.18)}
+  .pv-cta .lock{font-size:26px}
+  .pv-cta h2{font-family:'Archivo';font-weight:800;font-size:19px;color:var(--navy);margin:8px 0 6px}
+  .pv-cta p{color:var(--ink2);font-size:13.5px;line-height:1.6;margin-bottom:14px}
+  .pv-cta .price{font-family:'Archivo';font-weight:800;font-size:26px;color:var(--navy)}
+  .pv-cta .price span{font-size:13px;color:var(--ink2);font-weight:600}
+  .pv-cta button{width:100%;margin-top:12px;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:13px;
+    font-family:'Archivo';font-weight:700;font-size:15px;cursor:pointer}
+  .pv-cta button:hover{background:var(--navy2)}
+  .pv-cta .ghostlink{display:block;margin-top:10px;color:var(--ink2);font-size:13px;cursor:pointer;text-decoration:underline}
+  .adot{display:none;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-left:5px;vertical-align:middle}
+  .adot.on{display:inline-block}
+  .showmore{margin:14px auto 0;display:block;background:#fff;border:1px solid var(--line);border-radius:9px;
+    padding:9px 22px;font-family:'Archivo';font-weight:700;font-size:13px;color:var(--navy);cursor:pointer}
+  .showmore:hover{border-color:var(--gold)}
+  .addbtn{margin-top:9px;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:7px 12px;
+    font-family:'Archivo';font-weight:700;font-size:12px;color:var(--navy);cursor:pointer;width:100%}
+  .addbtn:hover{border-color:var(--gold)}
+  .contact{background:#fbfaf6;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 13px;margin:9px 0;font-size:12.8px;line-height:1.7}
+  .contact>b{display:block;font-family:'Archivo';font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--golddark);margin-bottom:3px}
+  .contact a{color:var(--navy);font-weight:600}
+  .lsearch{display:flex;gap:9px;margin:18px 0 10px}
+  .lsearch input{flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:'Manrope'}
+
+  @media (max-width:640px){header{padding:11px 12px}main{padding:16px 10px 60px}.pgrid{grid-template-columns:1fr}}
+  @media print{
+    header,.filters,.hero .actions,.showmore,.foot,.banner{display:none!important}
+    body{background:#fff}
+    .hero{background:var(--navy)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .school{break-inside:avoid;box-shadow:none}
+    .grid{grid-template-columns:1fr 1fr}
+  }
+
+  .slogo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#f3f1ea;border:1px solid var(--line);overflow:hidden;vertical-align:middle;margin-right:9px;flex:none}
+  .slogo img{width:100%;height:100%;object-fit:contain;display:none;background:#fff}
+  .slogo.ok img{display:block}.slogo.ok b{display:none}
+  .slogo b{font-family:'Archivo';font-weight:800;font-size:11px;color:var(--navy);letter-spacing:.3px}
+  .school h3{display:flex;align-items:center}
+  .tmnote{max-width:1100px;margin:30px auto 0;padding:0 14px;font-size:11.5px;color:var(--ink2);line-height:1.5;text-align:center}
+
+  /* Direction C theme: deep in-between navy, ombre bands, gold accents */
+  body{background:linear-gradient(180deg,#e6ecf7 0%,#f3f5f9 320px)}
+  .tier{background:var(--navy);color:#fff;border-radius:12px;padding:11px 16px;margin:26px 0 14px;box-shadow:0 6px 16px rgba(18,48,107,.18)}
+  .tier h2{color:#fff}.tier .n{color:#cbd8f3}.tier .bar{background:linear-gradient(90deg,var(--gold),rgba(217,188,106,0))}
+  .school,.pcard{border:1px solid #dfe6f3;box-shadow:0 6px 18px rgba(18,48,107,.07);transition:box-shadow .15s,transform .15s}
+  .school:hover{box-shadow:0 12px 28px rgba(18,48,107,.15);transform:translateY(-2px)}
+  .school h3 span{color:var(--navy)}
+  button.go,.go{background:var(--navy);border:0;color:#fff}
+  button.go:hover,.go:hover{filter:brightness(1.1)}
+  nav button.on{background:linear-gradient(100deg,rgba(217,188,106,.26),rgba(217,188,106,.12));color:var(--gold)}
+  .showmore{background:var(--navy);color:#fff;border:0}
+  footer,.tmnote{color:#6b7790}
+</style>
+<script>
+(function(){
+  function host(u){try{return new URL(u).hostname.replace(/^www\./,'').toLowerCase();}catch(e){return null;}}
+  function root(h){var p=h.split('.');return p.length>2?p.slice(-2).join('.'):h;}
+  window.schoolLogo=function(d){
+    var h=d&&d.rosterUrl?host(d.rosterUrl):null;
+    var words=String(d&&d.name||'').replace(/\(.*?\)/g,'').split(/\s+/).filter(function(w){return w&&/^[A-Za-z]/.test(w)&&!/^(of|the|at|and|university|college|state|institute|school)$/i.test(w);});
+    var mono=(((words[0]||'')[0]||'')+((words[1]||'')[0]||'')).toUpperCase();
+    var L=window.LOGOS||{};var u=L[d.id]||(h?(L[h]||L[root(h)]):null);
+    if(!u)return '<span class="slogo"><b>'+mono+'</b></span>';
+    var srcs=[u];
+    return '<span class="slogo"><img alt="" data-i="0" data-srcs="'+encodeURIComponent(JSON.stringify(srcs))+'" src="'+srcs[0]+'" onload="logoStep(this)" onerror="logoStep(this,1)"><b>'+mono+'</b></span>';
+  };
+  window.logoStep=function(img,err){
+    if(!err&&img.naturalWidth>=40){img.parentNode.classList.add('ok');return;}
+    var srcs=JSON.parse(decodeURIComponent(img.dataset.srcs));var i=(+img.dataset.i||0)+1;
+    if(i<srcs.length){img.dataset.i=i;img.src=srcs[i];}
+  };
+  window.addEventListener('load',function(){
+    var m=document.querySelector('main');if(!m||document.querySelector('.tmnote'))return;
+    var n=document.createElement('div');n.className='tmnote';
+    n.textContent='School names and logos are trademarks of their respective institutions, used here only to identify them. Academic Athletes is not affiliated with or endorsed by any school.';
+    m.appendChild(n);
+  });
+})();
+</script>
+  <script src="logos.js"></script>
+
+</head>
+<body>
+
+<header>
+  <div><div class="brand">ACADEMIC <span>ATHLETES</span></div>
+  <div style="font-size:9.5px;letter-spacing:1.6px;text-transform:uppercase;color:#8b93a5;margin-top:1px">Open Spots Finder</div></div>
+  <nav id="nav">
+    <button data-t="prof">1 · Profile</button>
+    <button data-t="board" class="on">2 · Find schools</button>
+    <button data-t="explore">3 · Explore schools</button>
+    <button data-t="list">4 · My list</button>
+    <button data-t="player">5 · My player</button>
+    <button data-t="act">Activity<span id="actDot" class="adot"></span></button>
+  </nav>
+  <button class="hbtn" id="soBtn">Sign out</button>
+</header>
+
+<main>
+  <div class="loadwrap" id="loading">Loading the database…</div>
+
+  <div id="app" style="display:none">
+
+    <section class="tab on" id="tab-board">
+      <div id="boardWrap"></div>
+    </section>
+
+    <section class="tab" id="tab-list">
+      <div id="listWrap"></div>
+    </section>
+
+    <section class="tab" id="tab-player">
+      <div id="playerWrap"></div>
+    </section>
+
+    <section class="tab" id="tab-act">
+      <div id="actWrap"></div>
+    </section>
+
+    <section class="tab" id="tab-prof">
+      <div id="profileWrap"></div>
+    </section>
+
+    <section class="tab" id="tab-explore">
+      <div class="banner"><b>Every program, one place.</b> Search and filter all 1,071 schools; openings are counted from published rosters; add any school straight to your list.</div>
+      <div class="filters">
+        <div><label>Search</label><input id="eQ" type="text" placeholder="School name…"></div>
+        <div><label>Class year</label><select id="eYear"><option value="2027">2027</option><option value="2028">2028</option></select></div>
+        <div><label>Position</label><select id="ePos"><option value="">Any</option><option value="g">Guard</option><option value="f">Forward</option><option value="c">Center</option></select></div>
+        <div><label>Division</label><select id="eDiv"><option value="">All</option><option>NCAA D1</option><option>NCAA D2</option><option>NCAA D3</option></select></div>
+        <div><label>Conference</label><select id="eConf"><option value="">All</option></select></div>
+        <div><label>State</label><select id="eSt"><option value="">All</option></select></div>
+        <div><label>Major</label><select id="eMaj"><option value="">Any</option>
+          <optgroup label="Verified program data (partial coverage)">
+            <option value="v:business">Business</option>
+            <option value="v:finance">Finance</option>
+            <option value="v:economics">Economics</option>
+            <option value="v:accounting">Accounting</option>
+            <option value="v:cs">Computer Science</option>
+            <option value="v:engineering">Engineering</option>
+            <option value="v:nursing">Nursing</option>
+            <option value="v:biology">Biology / Pre-med</option>
+            <option value="v:psychology">Psychology</option>
+            <option value="v:education">Education</option>
+            <option value="v:communications">Communications</option>
+            <option value="v:criminal-justice">Criminal Justice</option>
+            <option value="v:architecture">Architecture</option>
+            <option value="v:kinesiology">Kinesiology / Exercise Science</option>
+          </optgroup>
+          <optgroup label="From our program sheets">
+            <option value="Finance / Business">Business / Finance / Economics</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Aerospace Engineering">Aerospace Engineering</option>
+            <option value="cs">Computer Science</option>
+          </optgroup>
+        </select></div>
+        <div><label>Max admit rate %</label><input id="eAdmit" type="number"></div>
+        <div><label>Openings only</label><select id="eOpen"><option value="">Show all</option><option value="1">With openings</option></select></div>
+      </div>
+      <div class="count" id="exCount"></div>
+      <div class="grid" id="exGrid"></div>
+    </section>
+
+    <div class="foot">© 2026 Austin Brinker. Built for Academic Athletes under exclusive license.<br>
+    Openings are counted from published rosters and public admissions data. They are not commitments by any school.</div>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data-layer.js"></script>
+<script src="athletic.js"></script>
+<script>
+(function(){
+'use strict';
+const $=(id)=>document.getElementById(id);
+const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const REGION={Northeast:['ME','NH','VT','MA','RI','CT','NY','NJ','PA'],
+  'Mid-Atlantic':['MD','DE','DC','VA','WV'],South:['NC','SC','GA','FL','TN','KY','AL','MS','LA','AR','TX','OK'],
+  Midwest:['OH','IN','IL','MI','WI','MN','IA','MO','KS','NE','SD','ND'],
+  West:['CA','OR','WA','NV','AZ','UT','CO','NM','ID','MT','WY','AK','HI']};
+let PROGRAMS={};
+let PROFILE=null;
+let COACHES={};
+let LIST=[];
+let EVENTS=[];
+let QLINKS={};
+let MAJORS={};
+// Coaches are ordered so the person most worth emailing is first.
+const RANK=(c)=>{
+  const t=(c.title||'').toLowerCase(), s=(c.source||'');
+  if(s==='Scott network')return 0;
+  if(t.includes('head')&&!t.includes('assistant'))return 1;
+  if(t.includes('associate head'))return 2;
+  if(t.includes('recruiting'))return 3;
+  if(t.includes('assistant'))return 4;
+  return 6;
+};
+const coachLines=(cc,max)=>cc.slice(0,max||3).map(c=>
+  '<br>'+esc(c.coach_name||'Coaching staff')+(c.title?', '+esc(c.title):'')+
+  (c.email?': <a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>':'')).join('');
+function loadList(){try{LIST=JSON.parse(localStorage.getItem('aa_list'))||[]}catch(e){LIST=[]}}
+function saveList(){localStorage.setItem('aa_list',JSON.stringify(LIST))}
+function inList(id){return LIST.includes(id)}
+function toggleList(id){
+  if(inList(id))LIST=LIST.filter(x=>x!==id);else LIST.push(id);
+  saveList();
+  // flip the buttons FIRST so the click always visibly lands, then rebuild the list tab
+  document.querySelectorAll('[data-add="'+id+'"]').forEach(b=>{b.textContent=inList(id)?'✓ On my list':'+ Add to my list';});
+  try{renderList();}catch(e){console.error('renderList',e);}
+}
+function coachEmail(d,coachName){
+  const p=PROFILE||{};
+  const posName=({g:'guard',f:'forward',c:'center'})[p.pos]||'player';
+  const o=(d.openings&&d.openings[p.year||'2027'])||{};
+  const last=(coachName||'').trim().split(' ').slice(-1)[0];
+  const subj=(p.name||'Prospective student-athlete')+' \u00b7 '+(p.year||'2027')+' '+posName+(p.gpa?' \u00b7 '+p.gpa+' GPA':'')+((p.sat||p.act)?' \u00b7 '+(p.sat?p.sat+' SAT':p.act+' ACT'):'');
+  const lines=[
+    'Coach '+(last||'')+',',
+    '',
+    'My name is '+(p.name||'[name]')+', a class of '+(p.year||'2027')+' '+posName+' with a '+(p.gpa||'[GPA]')+' unweighted GPA'+(p.gpaW?' ('+p.gpaW+' weighted)':'')+((p.sat||p.act)?' and a '+(p.sat?p.sat+' SAT':p.act+' ACT'):'')+'.',
+    '',
+    'I\u2019m seriously interested in '+d.name+((o.floor??0)>0?' \u2014 I know you graduate '+(o.floor)+' player'+(o.floor===1?'':'s')+' in '+(p.year||'2027')+((o[p.pos]||0)>0?', including at my position':'')+' \u2014':'')+' because it fits both my academic goals'+(p.major?' ('+p.major+')':'')+' and the way your program plays.',
+    p.film?'':null,
+    p.film?'Film: '+p.film:null,
+    p.shareUrl?'Full profile: '+p.shareUrl:null,
+    '',
+    'I\u2019ve filled out your recruiting questionnaire and would welcome the chance to talk. Thank you for your time.',
+    '',
+    (p.name||'[name]')
+  ].filter(x=>x!==null);
+  return 'mailto:'+arguments[2]+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
+}
+document.addEventListener('click',(e)=>{
+  const mb=e.target.closest('[data-mail]');
+  if(mb){const d=OSF.DATA.find(x=>x.id==mb.dataset.mail);
+    if(d)window.location.href=coachEmail(d,mb.dataset.coach,mb.dataset.eml);return;}
+  const b=e.target.closest('[data-add]');
+  if(b)toggleList(+b.dataset.add);
+  const r=e.target.closest('[data-remove]');
+  if(r){LIST=LIST.filter(x=>x!==+r.dataset.remove);saveList();renderList();}
+});
+
+function goTab(name){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===name));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  $('tab-'+name).classList.add('on');
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  if(window.__PV){window.location.href='auth.html';return;}
+  goTab(b.dataset.t);
+  if(b.dataset.t==='prof')profileForm();
+  if(b.dataset.t==='player')renderPlayer();
+  if(b.dataset.t==='act')renderActivity();
+}));
+
+function loadProfile(){try{PROFILE=JSON.parse(localStorage.getItem('aa_profile'))||null}catch(e){PROFILE=null}}
+function saveProfile(p){PROFILE=p;localStorage.setItem('aa_profile',JSON.stringify(p))}
+
+function profileForm(){
+  const p=PROFILE||{};
+  const sel=(v,o)=>v===o?' selected':'';
+  const pick=(arr,v)=>(arr||[]).includes(v)?' sel':'';
+  $('profileWrap').innerHTML=`
+  <div class="pcard">
+    <h2>Open Spots Finder: build ${p.name?esc(p.name)+"'s":'your'} board</h2>
+    <div class="sub">A few minutes of answers. Every program in the country gets graded against them, and your board rebuilds any time you change one.</div>
+    <div class="pgrid">
+      <div><label>Athlete first name</label><input id="pFirst" value="${esc(p.first||(p.name||'').split(' ')[0]||'')}" required></div>
+      <div><label>Athlete last name</label><input id="pLast" value="${esc(p.last||(p.name||'').split(' ').slice(1).join(' ')||'')}" required></div>
+      <div><label>Graduating class</label><select id="pYear"><option${sel(p.year,'2027')}>2027</option><option${sel(p.year,'2028')}>2028</option></select></div>
+      <div><label>Position</label><select id="pPos">
+        <option value="g"${sel(p.pos,'g')}>Guard</option><option value="f"${sel(p.pos,'f')}>Forward / Wing</option><option value="c"${sel(p.pos,'c')}>Center</option></select></div>
+      <div><label>Unweighted GPA</label><input id="pGpa" type="number" step="0.01" min="0" max="4" value="${esc(p.gpa||'')}"></div>
+      <div><label>Weighted GPA</label><input id="pGpaW" type="number" step="0.01" min="0" max="6" value="${esc(p.gpaW||'')}"></div>
+      <div><label>SAT (blank if none)</label><input id="pSat" type="number" value="${esc(p.sat||'')}"></div>
+      <div><label>ACT (blank if none)</label><input id="pAct" type="number" value="${esc(p.act||'')}"></div>
+      <div><label>Planned test date</label><input id="pTestDate" type="month" value="${esc(p.testDate||'')}"></div>
+      <div><label>Course rigor</label><select id="pRigor">
+        ${['','Most rigorous available','Honors / several APs','Standard college prep'].map(r=>`<option value="${r}"${sel(p.rigor,r)}>${r||'Select…'}</option>`).join('')}
+      </select></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:13px;letter-spacing:0">
+        <input type="checkbox" id="pCalc" style="width:auto" ${p.calc?'checked':''}> Calculus taken or in progress (matters at engineering and elite academic schools)</label></div>
+      <div class="full"><label>Intended major</label><select id="pMaj">
+        <option value=""${sel(p.major,'')}>Undecided / other</option>
+        <option value="Finance / Business"${sel(p.major,'Finance / Business')}>Business / Finance / Economics</option>
+        <option value="Engineering"${sel(p.major,'Engineering')}>Engineering (general / mechanical / civil / electrical)</option>
+        <option value="Aerospace Engineering"${sel(p.major,'Aerospace Engineering')}>Aerospace Engineering</option>
+        ${['Computer Science','Biology / Pre-med','Nursing / Health Sciences','Mathematics','Physics','Psychology','Political Science / Pre-law','Communications / Media','Education','History / English','Environmental Science','Architecture'].map(mj=>`<option value="${mj}"${sel(p.major,mj)}>${mj}</option>`).join('')}
+      </select>
+      <div style="font-size:11.5px;color:var(--ink2);margin-top:4px">Your major shapes your academic matching everywhere on the board. In Explore Schools you can also filter by verified program data, school by school.</div></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:13px;letter-spacing:0">
+        <input type="checkbox" id="p32" style="width:auto" ${p.eng32?'checked':''}> Interested in 3+2 engineering pathways (liberal arts + engineering dual degree)</label></div>
+      <div class="full" style="margin-top:6px;padding-top:10px;border-top:1px solid #eeece5"><label style="font-size:13px;color:var(--golddark)">Basketball profile</label></div>
+      <div><label>Height</label><select id="pHt"><option value="">Select…</option>
+        ${Array.from({length:20},(_,i)=>66+i).map(h=>`<option value="${h}"${p.hIn===h?' selected':''}>${Math.floor(h/12)}'${h%12}"</option>`).join('')}</select></div>
+      <div><label>Points per game</label><input id="pPpg" type="number" step="0.1" min="0" max="45" value="${p.ppg??''}"></div>
+      <div><label>Rebounds per game</label><input id="pRpg" type="number" step="0.1" min="0" max="25" value="${p.rpg??''}"></div>
+      <div><label>Assists per game</label><input id="pApg" type="number" step="0.1" min="0" max="15" value="${p.apg??''}"></div>
+      <div><label>Your state</label><select id="pSt"><option value="">Select…</option>
+        ${(window.ATH?ATH.STATES:[]).map(s=>`<option${sel(p.st,s)}>${s}</option>`).join('')}</select></div>
+      <div><label>School classification</label><select id="pCls"></select></div>
+      <div><label>Team record last season</label><div style="display:flex;gap:6px;align-items:center">
+        <input id="pRecW" type="number" min="0" max="40" value="${p.recW??''}" placeholder="W" style="width:70px"><span style="color:var(--ink2)">–</span>
+        <input id="pRecL" type="number" min="0" max="40" value="${p.recL??''}" placeholder="L" style="width:70px"></div></div>
+      <div><label>High school honors</label><select id="pHon">
+        ${[['0','None'],['1','All-league / all-conference'],['2','All-county / all-district / all-area'],['3','All-state or better']].map(([v,l])=>`<option value="${v}"${String(p.honors??'0')===v?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="full"><label>College coach contact</label><select id="pCon">
+        ${[['0','Nothing yet'],['1','Camp / clinic invites only'],['2','Personal emails or DMs from D2-D3 coaches'],['3','Calls, visits, or personal D1 contact']].map(([v,l])=>`<option value="${v}"${String(p.contact??'0')===v?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="full"><label>Summer ball (optional)</label><select id="pCir">
+        ${[['0','Local AAU / school ball'],['1','National independent circuit'],['2','Shoe circuit (EYBL / 3SSB / UA Association)']].map(([v,l])=>`<option value="${v}"${String(p.circuit??'0')===v?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="full"><label style="display:flex;gap:8px;align-items:center;text-transform:none;font-size:13px;letter-spacing:0">
+        <input type="checkbox" id="pStr" style="width:auto" ${p.starter!==false?'checked':''}> I started most of our games last season</label></div>
+      <div class="full" style="font-size:11.5px;color:var(--ink2)">Your board is only as accurate as your answers.</div>
+      <div class="full"><label>Film / highlights link (Hudl, YouTube)</label><input id="pFilm" value="${esc(p.film||'')}"></div>
+      <div class="full"><label>Anything else (coach notes, awards, measurables)</label><input id="pNotes" value="${esc(p.notes||'')}"></div>
+      <div class="full" style="background:#fbfaf6;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:10px 13px"><label style="display:flex;gap:9px;align-items:flex-start;text-transform:none;font-size:13px;letter-spacing:0;line-height:1.55">
+        <input type="checkbox" id="pShare" style="width:auto;margin-top:2px" ${p.share?'checked':''}> Share this profile with college coaches on Academic Athletes so they can find your athlete and you get notified when they look. For athletes under 18, a parent or guardian must be the one to check this box.</label></div>
+      <div class="full"><label>Regions you'd play in</label>
+        <div class="chips-pick" id="pReg">
+          ${['Northeast','Mid-Atlantic','South','Midwest','West'].map(r=>`<button type="button" class="pick${pick(p.regions,r)}" data-v="${r}">${r}</button>`).join('')}
+          <button type="button" class="pick${(!p.regions||!p.regions.length)?' sel':''}" data-v="">Anywhere</button>
+        </div></div>
+      <div class="full"><label>Levels you're aiming for</label>
+        <div class="chips-pick" id="pDiv">
+          ${['NCAA D1','NCAA D2','NCAA D3'].map(d=>`<button type="button" class="pick${pick(p.divs&&p.divs.length?p.divs:['NCAA D1','NCAA D2','NCAA D3'],d)}" data-v="${d}">${d.replace('NCAA ','')}</button>`).join('')}
+        </div></div>
+    </div>
+    <button class="go" id="pGo">Build my board</button>
+  </div>`;
+  document.querySelectorAll('#pReg .pick').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.v===''){document.querySelectorAll('#pReg .pick').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');}
+    else{document.querySelector('#pReg .pick[data-v=""]').classList.remove('sel');b.classList.toggle('sel');}
+  }));
+  document.querySelectorAll('#pDiv .pick').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('sel')));
+  function fillCls(){
+    const opts=window.ATH?ATH.classOptions($('pSt').value):[];
+    $('pCls').innerHTML='<option value="">Select…</option>'+opts.map(([l,v],i)=>`<option value="${v}" data-l="${l}"${p.clsLabel===l?' selected':''}>${l}</option>`).join('');
+  }
+  fillCls();
+  $('pSt').addEventListener('change',fillCls);
+  $('pGo').addEventListener('click',()=>{
+    const first=$('pFirst').value.trim(),last=$('pLast').value.trim();
+    if(!first||!last){
+      [['pFirst',first],['pLast',last]].forEach(([id,v])=>{$(id).style.borderColor=v?'':'var(--red,#b3261e)';});
+      (!first?$('pFirst'):$('pLast')).focus();
+      return;
+    }
+    const regions=[...document.querySelectorAll('#pReg .pick.sel')].map(b=>b.dataset.v).filter(Boolean);
+    const divs=[...document.querySelectorAll('#pDiv .pick.sel')].map(b=>b.dataset.v);
+    saveProfile({name:(first+' '+last).trim(),first,last,year:$('pYear').value,pos:$('pPos').value,
+      gpa:parseFloat($('pGpa').value)||null,gpaW:parseFloat($('pGpaW').value)||null,
+      sat:parseInt($('pSat').value)||null,act:parseInt($('pAct').value)||null,
+      testDate:$('pTestDate').value||null,rigor:$('pRigor').value||null,calc:$('pCalc').checked,
+      major:$('pMaj').value,eng32:$('p32').checked,film:$('pFilm').value.trim()||null,notes:$('pNotes').value.trim()||null,
+      hIn:parseInt($('pHt').value)||null,ppg:$('pPpg').value===''?null:parseFloat($('pPpg').value),
+      rpg:$('pRpg').value===''?null:parseFloat($('pRpg').value),apg:$('pApg').value===''?null:parseFloat($('pApg').value),
+      st:$('pSt').value||null,cls:parseInt($('pCls').value)||null,
+      clsLabel:$('pCls').selectedOptions[0]?($('pCls').selectedOptions[0].dataset.l||null):null,
+      recW:$('pRecW').value===''?null:parseInt($('pRecW').value),recL:$('pRecL').value===''?null:parseInt($('pRecL').value),
+      starter:$('pStr').checked,honors:parseInt($('pHon').value)||0,contact:parseInt($('pCon').value)||0,circuit:parseInt($('pCir').value)||0,
+      regions,divs:divs.length?divs:['NCAA D1','NCAA D2','NCAA D3'],
+      events:(PROFILE&&PROFILE.events)||null,share:$('pShare').checked});
+    try{syncProfileUp();}catch(e){}
+    // the tab switch comes FIRST: even if a render hiccups, the athlete lands on their board
+    goTab('board');window.scrollTo({top:0});
+    try{renderBoard();}catch(e){console.error('renderBoard',e);}
+    try{renderList();}catch(e){console.error('renderList',e);}
+    try{renderEx.prefilled=false;renderEx();}catch(e){console.error('renderEx',e);}
+  });
+}
+
+// ---- Match engine v2 ----
+// ACT<->SAT concordance (College Board 2018 tables, rounded)
+const A2S={36:1560,35:1540,34:1500,33:1460,32:1420,31:1390,30:1360,29:1330,28:1300,27:1260,26:1230,25:1200,24:1160,23:1130,22:1100,21:1060,20:1030,19:990,18:960};
+// If both tests are entered, the athlete is ALWAYS judged on the stronger one.
+// A weaker second score can never hurt - same way admissions reads superscores.
+function satOf(p){
+  const fromAct=p.act?(A2S[Math.round(p.act)]||null):null;
+  if(p.sat&&fromAct)return Math.max(p.sat,fromAct);
+  return p.sat||fromAct||null;
+}
+function actOf(p){
+  let fromSat=null;
+  if(p.sat){for(const k in A2S)if(A2S[k]<=p.sat)fromSat=Math.max(fromSat||0,+k);}
+  if(p.act&&fromSat)return Math.max(p.act,fromSat);
+  return p.act||fromSat||null;
+}
+function strength(p){
+  let s=0,n=0;
+  const sat=satOf(p);
+  if(sat){s+=Math.min(1,Math.max(0,(sat-900)/600));n++;}
+  if(p.gpa){s+=Math.min(1,Math.max(0,(p.gpa-2.5)/1.5));n++;}
+  else if(p.gpaW){s+=Math.min(1,Math.max(0,(p.gpaW-3.0)/2.0));n++;}
+  return n?s/n:0.5;
+}
+function prestige(d){
+  let s=0;
+  if(d.satLow)s+=d.satLow/16;
+  if(d.admitPct!=null)s+=(100-d.admitPct)*.7;
+  if(/elite|ivy/i.test(d.academicTier||''))s+=20;
+  else if(/highly selective|service academy/i.test(d.academicTier||''))s+=10;
+  if(d.division==='NCAA D1')s+=4;
+  return s;
+}
+function hoop(d){
+  let s=(d.programScore||0)*0.5;
+  if(d.division==='NCAA D1')s+=22;else if(d.division==='NCAA D2')s+=8;
+  const x=(d.program||'').toLowerCase();
+  if(/champion|final four|powerhouse|perennial|contender|dominant|title|league power|deep ncaa/.test(x))s+=14;
+  if(/ncaa (bid|tournament|appearance)/.test(x))s+=8;
+  if(/rebuild|struggl|winless|bottom|weakest|last place/.test(x))s-=10;
+  return s;
+}
+// Stat edge in ACT-point units vs the school's 25th-percentile band. + = above their range.
+function edgeOf(d,p){
+  const es=[];const sat=satOf(p),act=actOf(p);
+  if(sat&&d.satLow)es.push((sat-d.satLow)/45);
+  else if(act&&d.actLow)es.push(act-d.actLow);
+  // GPA-only read (no test score): target GPA scales with selectivity.
+  // Calibrated so an open-admission school reads ~2.2 and a 5%-admit school ~4.0 -
+  // the old 1.4 slope demanded a 2.9 GPA at 90%-admit schools, which walled a
+  // 2.4-GPA kid out of every school in the country.
+  if(!es.length&&p.gpa&&d.admitPct!=null){const target=4.1-(d.admitPct/100)*2.1;es.push((p.gpa-target)*6);}
+  return es.length?es.reduce((a,b)=>a+b,0)/es.length:null;
+}
+// Tier follows the athlete's numbers first; selectivity tightens but never erases them.
+function tierOf(d,p){
+  const e=edgeOf(d,p);let t;
+  if(e==null)t=d.admitPct!=null?(d.admitPct>=70?0:d.admitPct>=40?1:d.admitPct>=15?2:3):2;
+  else t=e>=2?0:e>=0?1:e>=-2?2:3;
+  if(d.admitPct!=null){
+    if(d.admitPct<=4)t=Math.max(t,(e!=null&&e>=1)?2:3);
+    else if(d.admitPct<=8)t=Math.max(t,(e!=null&&e>=-0.5)?2:3);
+    else if(d.admitPct<=15)t=Math.max(t,(e!=null&&e>=0)?2:(e!=null?3:2));
+  }
+  return t;
+}
+function match(d,p){
+  const why=[];
+  const st=strength(p),e=edgeOf(d,p);
+  let t=tierOf(d,p);
+  const tAcad=t;let promoted=false;
+  // Athletic read comes FIRST: it can move a school between tiers, not just reorder.
+  let ath=false,kt=null,dlt=null,isB=false;
+  if(window.ATH){
+    if(p.__kt===undefined)p.__kt=ATH.athleteTier(p)||null;
+    kt=p.__kt;
+    isB=ATH.isBlue(d.name);
+    if(kt){
+      dlt=kt.tier-ATH.schoolLevel(d);
+      if(isB){
+        // blue bloods recruit the national top-150. below D1 caliber they are
+        // not a reach, they are a fantasy: off this athlete's board entirely.
+        return null; // blue bloods / top programs: off every board. Still searchable in Explore and My list, always High reach.
+      }else if(dlt<=-1){
+        t=Math.min(3,t+Math.min(3,-dlt)); // program plays above the athlete: every level costs a tier
+      }else{
+        ath=true;
+        // the recruited-athlete flip: at D3, a coach with admissions slots turns
+        // a close academic reach into a target (NESCAC pre-read reality)
+        if(d.division==='NCAA D3'&&t===2&&e!=null&&e>=0&&(d.admitPct==null||d.admitPct>=10||(+p.contact||0)>0)){t=1;promoted=true;why.push('recruited athletes clear admissions here with coach support');}
+        // preference first: a level the athlete ASKED for, where the game fits and
+        // admission is safe, is a target - not a footnote
+        if(t===0&&e!=null&&e<=3.5&&p.divs&&p.divs.length&&p.divs.length<3&&p.divs.includes(d.division)){t=1;promoted=true;why.push('the level you asked for');}
+      }
+    }else if(isB){return null;}
+  }
+  // D1 floor: no high-school player is "likely" at a blue blood or power-conference program,
+  // and no D1 program is likely without athletic stats on file.
+  if(d.division==='NCAA D1'&&window.ATH){
+    // power-conference and blue-blood programs recruit off the national board, not off a fit app: always high reach.
+    var fl=(ATH.isBlue(d.name)||ATH.schoolLevel(d)>=5)?3:(kt?1:2);
+    if(fl>t){t=fl;promoted=false;}
+  }else if(d.division==='NCAA D2'&&!kt&&t<1){t=1;promoted=false;}
+  let s=10;
+  s+=[8,18,15,9][t];
+  if(!promoted){
+    if(tAcad===0)why.push('your academics are above their range');
+    else if(tAcad===1)why.push('your academics fit their range');
+    else if(tAcad===2)why.push('a reach worth aiming at');
+  }
+  // prestige climbs hard with the athlete\u2019s own strength: strong students see strong schools on top
+  // prestige climbs with the athlete's strength, but a school you're unlikely to
+  // get into cannot ride prestige to the top of the page
+  const P=Math.min(1,prestige(d)/175);
+  s+=P*(4+48*Math.pow(st,1.5))*(t===3?0.45:t===2?0.85:1);
+  if(st>=0.8&&P>=0.85){s+=9;why.push('elite academics, elite school: this is your lane');}
+  // basketball quality matters for everyone
+  const h=hoop(d);
+  s+=Math.min(1,Math.max(0,h/55))*10;
+  if(h>=30)why.push('strong basketball program');
+  if(t===3)s-=(1-st)*20;else if(t===2)s-=(1-st)*6;
+  // undermatch: schools far below a strong athlete\u2019s range sink
+  if(e!=null&&e>3.5)s-=(e-3.5)*3.2*st;
+  const o=d.openings[p.year];
+  if(o&&d.dataStatus!=='unavailable'){
+    const n=o[p.pos]||0,tot=o.floor??o.total??0;
+    if(n>0){s+=9;why.push(tot+' graduating '+p.year+' opening'+(tot===1?'':'s')+', '+n+' at your position');}
+    else if(tot>0){s+=3;why.push(tot+' graduating '+p.year+' opening'+(tot===1?'':'s'));}
+  }else{s-=8;}
+  const progs=PROGRAMS[d.id]||[];
+  if(p.major){
+    const hit=progs.find(x=>x.field===p.major);
+    if(hit){s+=8;why.push('real '+p.major.toLowerCase()+' program: '+hit.program.split(';')[0].split('(')[0].trim());}
+  }
+  if(p.regions&&p.regions.length){
+    const ok=p.regions.some(r=>(REGION[r]||[]).includes(d.region));
+    if(ok){s+=6;why.push('in your preferred region');}
+    else{s-=16;} // outside your regions: stays on the board, but well below your in-region options
+  }
+  if(/meets full|tuition-free|no-loan/i.test(d.aid||'')){s+=3;why.push('strong aid: '+(d.aid||'').split(';')[0].toLowerCase());}
+  // athletic score effects (tier movement already applied above)
+  if(kt&&dlt!=null&&!isB){
+    // graded by closeness: an exact level match beats playing two levels down.
+    // this is what keeps a verified 20ppg guard's board led by Miami/FSU, not Denison.
+    if(dlt>=3)s-=5;
+    else if(dlt===2){s+=1;ath=true;}
+    else if(dlt>=0){s+=(dlt===0?9:6);why.unshift(dlt>0?'you would be one of the better players on this roster':['your game fits this level','this is your level of play','you belong on this roster athletically'][d.id%3]);}
+    else if(dlt===-1)s-=6;
+    else if(dlt===-2)s-=15;
+    else s-=25;
+  }
+  if(isB)s-=18;
+  return {score:Math.max(5,Math.min(99,Math.round(s))),tier:t,ath,why:why.slice(0,4)};
+}
+function ring(score){
+  const r=22,c=2*Math.PI*r,off=c*(1-score/100);
+  const col=score>=75?'#1e7a4d':score>=55?'#9A7B2D':'#8a6210';
+  return `<svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="${r}" fill="none" stroke="#eeece5" stroke-width="5"/>
+  <circle cx="26" cy="26" r="${r}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"
+   stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 26 26)"/>
+  <text x="26" y="31" text-anchor="middle">${score}</text></svg>`;
+}
+const TIERS=[['Likely','t-likely','c-likely'],['Target','t-target','c-target'],['Reach','t-reach','c-reach'],['High reach','t-high','c-high']];
+
+function boardCard(d,m,rank){
+  const d1c=d.division==='NCAA D1'?'<div class="note">D1: under the 2026 five-year rule, seniors may return for a fifth season, so projections skew high.</div>':'';
+  return `<div class="school"><div class="stop"><div class="tx">
+    <h3>${window.schoolLogo?schoolLogo(d):''}<span>${rank?'<span style="color:var(--golddark)">#'+rank+'</span> ':''}${esc(d.name)}</span></h3>
+    <div class="meta">${esc(d.division)} · ${esc(d.conference||'')} · ${esc(d.location||'')}</div>
+    <span class="chip ${TIERS[m.tier][2]}">${TIERS[m.tier][0]}</span>${m.ath?'<span class="chip c-likely">Athletic fit: strong</span>':''}${d.rosterConfidence==='high'?'':'<span class="chip c-dim">'+(d.dataStatus==='unavailable'?'roster not verified':'secondary source')+'</span>'}
+    </div></div>
+    ${m.why.length?'<ul class="why">'+m.why.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':''}
+    <div class="kv"><b>Admit:</b> ${esc(d.admitRate||'n/a')} &nbsp; <b>Tests:</b> ${esc((d.testRange||'n/a').split(';')[0])}<br><b>Aid:</b> ${esc(d.aid||'n/a')}</div>${d1c}
+    <button class="addbtn" data-add="${d.id}">${inList(d.id)?'✓ On my list':'+ Add to my list'}</button></div>`;
+}
+
+function section(scored,t,cls,title,sub){
+  const rows=scored.filter(x=>x.m.tier===t);
+  if(!rows.length)return '';
+  const CAP=15;
+  // If the athlete asked for multiple divisions, the first 10 can't be a wall of
+  // one level: reserve a couple of slots for each selected division that exists
+  // in this section, then fill the rest by score.
+  let vis;
+  const divs=(PROFILE&&PROFILE.divs)||[];
+  if(divs.length>1&&rows.length>CAP){
+    // the athlete asked for these levels: split the visible slots evenly across
+    // every selected division that has schools in this section
+    const byDiv={};divs.forEach(dv=>{byDiv[dv]=rows.filter(x=>x.d.division===dv);});
+    const present=divs.filter(dv=>byDiv[dv].length);
+    const share=Math.max(2,Math.floor(CAP/Math.max(1,present.length)));
+    const picked=new Set();
+    for(const dv of present)byDiv[dv].slice(0,share).forEach(x=>picked.add(x));
+    for(const x of rows){if(picked.size>=CAP)break;picked.add(x);}
+    vis=rows.filter(x=>picked.has(x)).slice(0,CAP);
+  }else vis=rows.slice(0,CAP);
+  // remember what's on screen so "Show more" can append the NEXT 15 (never the whole list)
+  section.shown=section.shown||{};
+  section.shown[t]=new Set(vis.map(x=>x.d.id));
+  const hidden=rows.length-vis.length;
+  return `<div class="tier ${cls}"><h2>${title}</h2><span class="n">${rows.length} school${rows.length===1?'':'s'} \u00b7 ${sub}</span><span class="bar"></span></div>
+  <div class="grid" id="tg${t}">${vis.map(x=>boardCard(x.d,x.m,scored.indexOf(x)+1)).join('')}</div>
+  ${hidden>0?`<button class="showmore" data-tier="${t}">Show ${Math.min(15,hidden)} more \u00b7 ${hidden} remaining</button>`:''}`;
+}
+function renderBoard(scroll){
+  if(!PROFILE){
+    $('boardWrap').innerHTML='<div class="pcard" style="text-align:center"><h2>Start with your profile</h2><div class="sub">A few minutes of answers. Then every program in the country gets graded against your athlete.</div><button class="go" id="goProf">Set up my profile</button></div>';
+    $('goProf').addEventListener('click',()=>{goTab('prof');profileForm();});
+    return;
+  }
+  const p=PROFILE;
+  const scored=[];
+  for(const d of OSF.DATA){
+    if(!(p.divs||[]).includes(d.division))continue;
+    if(d.dataStatus==='unavailable')continue;
+    const m=match(d,p);if(m)scored.push({d,m});
+  }
+  const posName={g:'guard',f:'forward',c:'center'}[p.pos];
+
+  scored.sort((a,b)=>b.m.score-a.m.score||prestige(b.d)-prestige(a.d));
+  const counts=[0,0,0,0];scored.forEach(x=>counts[x.m.tier]++);
+  $('boardWrap').innerHTML=`
+  <div class="hero">
+    <h1>${p.name?esc(p.name)+"'s":'Your'} Open Spots board · Class of ${esc(p.year)} ${esc(posName)}</h1>
+    <div class="sum"><b>${scored.length}</b> programs ranked for you: by academic fit, school prestige at your level, basketball program strength${p.major?', your '+esc(p.major.toLowerCase())+' major':''}, and real ${esc(posName)} openings.
+      Fit labels: <b>${counts[0]}</b> Likely · <b>${counts[1]}</b> Target · <b>${counts[2]}</b> Reach · <b>${counts[3]}</b> High reach.
+      The stronger your numbers, the higher the ladder reaches. Update your profile and the whole board re-ranks.</div>
+    <div class="actions">
+      <button onclick="window.print()">Print my target list</button>
+      <button id="onePager">Athlete one-pager</button>
+      <button id="reProf">Update my numbers</button>
+    </div>
+  </div>
+  ${section(scored,1,'t-target','Your fit','academics and game both point here')}
+  ${section(scored,2,'t-reach','Your reach','admit odds below your numbers')}
+  ${section(scored,3,'t-high','The summit','high reach')}
+  ${section(scored,0,'t-likely','Your foundation','your numbers are above their range')}`;
+  document.querySelectorAll('.showmore[data-tier]').forEach(b=>b.addEventListener('click',()=>{
+    const t=+b.dataset.tier;
+    const rows=scored.filter(x=>x.m.tier===t);
+    const shown=(section.shown&&section.shown[t])||new Set();
+    const next=rows.filter(x=>!shown.has(x.d.id)).slice(0,15);
+    next.forEach(x=>shown.add(x.d.id));
+    $('tg'+t).insertAdjacentHTML('beforeend',next.map(x=>boardCard(x.d,x.m,scored.indexOf(x)+1)).join(''));
+    const left=rows.length-shown.size;
+    if(left>0)b.textContent='Show '+Math.min(15,left)+' more · '+left+' remaining';
+    else b.remove();
+  }));
+  $('onePager').addEventListener('click',()=>onePager(scored));
+  $('reProf').addEventListener('click',()=>{goTab('prof');profileForm();});
+  if(scroll!==false)window.scrollTo({top:0});
+}
+
+function onePager(scored){
+  const p=PROFILE;if(!p)return;
+  const top=scored.slice(0,10);
+  const posName={g:'Guard',f:'Forward',c:'Center'}[p.pos];
+  const w=window.open('','_blank','width=760,height=980');
+  if(!w){alert('Please allow pop-ups for this site to open the one-pager.');return;}
+  w.document.write(`<!DOCTYPE html><html><head><title>${esc(p.name||'Athlete')} \u00b7 One-pager</title>
+  <style>body{font-family:Georgia,serif;color:#1c2430;max-width:640px;margin:36px auto;line-height:1.55;font-size:14px}
+  h1{font-size:22px;margin:0;color:#0e1730}h2{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#9A7B2D;margin:22px 0 6px;border-bottom:1px solid #e7e4dc;padding-bottom:4px}
+  .row{display:flex;gap:24px;flex-wrap:wrap}.row div b{display:block;font-size:11px;color:#4a5364;text-transform:uppercase;letter-spacing:1px}
+  table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:4px 6px;border-bottom:1px solid #eee}
+  .ft{margin-top:26px;font-size:11px;color:#4a5364}</style></head><body>
+  <h1>${esc(p.name||'Athlete')} \u00b7 Class of ${esc(p.year)} \u00b7 ${posName}</h1>
+  <h2>Academics</h2><div class="row">
+    <div><b>GPA (UW${p.gpaW?' / W':''})</b>${p.gpa||'\u2014'}${p.gpaW?' / '+p.gpaW:''}</div>
+    <div><b>${p.sat?'SAT':'ACT'}</b>${p.sat||p.act||'\u2014'}</div>
+    <div><b>Course rigor</b>${esc(p.rigor||'\u2014')}${p.calc?' \u00b7 Calculus':''}</div>
+    <div><b>Intended major</b>${esc(p.major||'Undecided')}${p.eng32?' (3+2 eng)':''}</div></div>
+  ${p.film?'<h2>Film</h2><div>'+esc(p.film)+'</div>':''}
+  <h2>Top matches from the Open Spots Finder</h2>
+  <table><tr><th>#</th><th>School</th><th>Div</th><th>Fit</th><th>${esc(p.year)} openings</th></tr>
+  ${top.map((x,i)=>{const o=x.d.openings[p.year]||{};return '<tr><td>'+(i+1)+'</td><td>'+esc(x.d.name)+'</td><td>'+esc((x.d.division||'').replace('NCAA ',''))+'</td><td>'+['Likely','Target','Reach','High reach'][x.m.tier]+'</td><td>'+(o.floor??'\u2014')+'</td></tr>';}).join('')}</table>
+  ${p.notes?'<h2>Notes</h2><div>'+esc(p.notes)+'</div>':''}
+  <div class="ft">Prepared with the Academic Athletes Open Spots Finder \u00b7 academicathletes.com \u00b7 openings counted from published rosters</div>
+  <script>window.print()<\/script></body></html>`);
+  w.document.close();
+}
+
+function listCard(d){
+  const p=PROFILE||{year:'2027',pos:'g'};
+  const m=(PROFILE?match(d,PROFILE):null)||{score:null,tier:PROFILE?3:tierOf(d,{}),ath:false,why:[]};
+  const cc=COACHES[d.id]||[];
+  const progs=PROGRAMS[d.id]||[];
+  let site=null;try{site=d.rosterUrl?new URL(d.rosterUrl).origin:null;}catch(e){}
+  const qLink=QLINKS[d.id]||('https://www.google.com/search?q='+encodeURIComponent('"'+d.name+'" men\'s basketball recruiting questionnaire'));
+  const o=d.openings[p.year];
+  return `<div class="school"><div class="stop"><div class="tx">
+    <h3>${window.schoolLogo?schoolLogo(d):''}${esc(d.name)}</h3>
+    <div class="meta">${esc(d.division)} · ${esc(d.conference||'')} · ${esc(d.location||'')}</div>
+    <span class="chip ${TIERS[m.tier][2]}">${TIERS[m.tier][0]}</span>
+    ${progs.map(g=>'<span class="chip c-dim">'+esc(g.field)+(g.scott_fit?' · '+esc(g.scott_fit):'')+'</span>').join('')}
+    </div></div>
+    <ul class="why">
+      <li>${o&&d.dataStatus!=='unavailable'?(o.floor??o.total??0)+' graduating '+p.year+' openings · G '+(o.g??0)+' / F '+(o.f??0)+' / C '+(o.c??0):'Roster not verified'}</li>
+      ${progs.length?'<li>'+esc(progs.map(g=>g.program.split(';')[0].split('(')[0].trim()).join(' · '))+'</li>':''}
+    </ul>
+    <div class="contact"><b>Reach out:</b>
+      ${cc.length?coachLines(cc,4):''}
+      ${(cc[0]&&cc[0].email)?'<br><button class="addbtn" style="margin-top:6px" data-mail="'+d.id+'" data-eml="'+esc(cc[0].email)+'" data-coach="'+esc(cc[0].coach_name||'Coach')+'">\u2709 Draft intro email to Coach '+esc((cc[0].coach_name||'').split(' ').slice(-1)[0]||'')+'</button>':''}
+      ${cc.length>4?'<br><span style="color:var(--ink2);font-size:12px">+ '+(cc.length-4)+' more on staff</span>':''}
+      <br><a href="${esc(qLink)}" target="_blank" rel="noopener">${QLINKS[d.id]?'Their recruiting questionnaire':'Find their recruiting questionnaire'}</a> (filling it out puts your athlete in their system)
+      ${site?'<br><a href="'+site+'" target="_blank" rel="noopener">Official athletics site</a>':''}
+    </div>
+    <div class="kv"><b>Admit:</b> ${esc(d.admitRate||'n/a')} &nbsp; <b>Tests:</b> ${esc((d.testRange||'n/a').split(';')[0])}<br><b>Aid:</b> ${esc(d.aid||'n/a')}</div>
+    <button class="addbtn" data-remove="${d.id}">Remove from my list</button></div>`;
+}
+function renderList(){
+  const wrap=$('listWrap');if(!wrap)return;
+  const byId={};OSF.DATA.forEach(d=>byId[d.id]=d);
+  let suggested=[];
+  if(PROFILE){
+    suggested=OSF.DATA.filter(d=>(PROFILE.divs||[]).includes(d.division)&&d.dataStatus!=='unavailable'&&!inList(d.id))
+      .map(d=>({d,m:match(d,PROFILE)})).filter(x=>x.m).sort((a,b)=>b.m.score-a.m.score).slice(0,5);
+  }
+  const mine=LIST.map(id=>byId[id]).filter(Boolean);
+  wrap.innerHTML=`
+    <div class="banner"><b>Your recruitment list.</b> The schools you are actually pursuing. Each card gives you the door: the recruiting questionnaire${Object.keys(COACHES).length?', direct contact where we have it':''}, and the athletics site. Your list saves on this device.</div>
+    <div class="tier t-likely"><h2>My schools</h2><span class="n">${mine.length} saved</span><span class="bar"></span></div>
+    <div class="lsearch"><input id="lq" placeholder="Search any of the 1,071 programs to add… (e.g. Tufts)"></div>
+    <div class="grid" id="lres"></div>
+    <div class="grid">${mine.map(listCard).join('')||'<div class="empty">Nothing saved yet. Add schools from your board, the suggestions below, or the search box.</div>'}</div>
+    ${suggested.length?'<div class="tier t-target"><h2>Suggested for you</h2><span class="n">top '+suggested.length+' matches not on your list</span><span class="bar"></span></div><div class="grid">'+suggested.map(x=>boardCard(x.d,x.m)).join('')+'</div>':''}
+    ${EVENTS.length?'<div class="tier t-target"><h2>Endorsed events</h2><span class="n">vetted by our staff</span><span class="bar"></span></div><div class="grid">'+EVENTS.map(ev=>`<div class="school"><h3>${esc(ev.name)}</h3><div class="meta">${esc(ev.date_text||'')} · ${esc(ev.location||'')}</div><div class="kv">${esc(ev.note||'')}</div>${ev.url?'<a class="addbtn" style="display:block;text-align:center;text-decoration:none;margin-top:9px" href="'+esc(ev.url)+'" target="_blank" rel="noopener">Details</a>':''}</div>`).join('')+'</div>':''}`;
+  const lq=$('lq');
+  if(renderList.q){lq.value=renderList.q;}
+  lq.addEventListener('input',()=>{
+    renderList.q=lq.value;
+    const q=lq.value.toLowerCase().trim();
+    const hits=q?OSF.DATA.filter(d=>d.name.toLowerCase().includes(q)&&!inList(d.id)).slice(0,6):[];
+    // explicit search shows everything, even schools the board excludes for this athlete
+    $('lres').innerHTML=hits.map(d=>boardCard(d,(PROFILE?match(d,PROFILE):null)||{score:50,tier:PROFILE?3:tierOf(d,{}),ath:false,why:[]})).join('');
+  });
+  if(renderList.q)lq.dispatchEvent(new Event('input'));
+}
+// ---- Scouting sync: profile + photo up to Supabase, coach views back down ----
+// The kid's board runs 100% on-device either way. Sharing with coaches is
+// opt-in (parent/guardian for minors); admins see every profile for consulting.
+async function syncProfileUp(){
+  try{
+    if(!window.OSF||!OSF.session||!OSF.db||!PROFILE)return;
+    const row={user_id:OSF.session.user.id,email:OSF.session.user.email,data:PROFILE,
+      share_consent:!!PROFILE.share,updated_at:new Date().toISOString()};
+    if(PROFILE.share)row.consent_at=new Date().toISOString();
+    const {error}=await OSF.db.from('athlete_profiles').upsert(row);
+    if(error)console.warn('profile sync',error.message);
+  }catch(e){console.warn('profile sync',e);}
+}
+async function uploadPhotoUp(canvas){
+  try{
+    if(!window.OSF||!OSF.session||!OSF.db||!OSF.db.storage)return;
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',0.85));
+    if(!blob)return;
+    const path=OSF.session.user.id+'.jpg';
+    const {error}=await OSF.db.storage.from('athlete-photos').upload(path,blob,{upsert:true,contentType:'image/jpeg'});
+    if(!error)await OSF.db.from('athlete_profiles').upsert({user_id:OSF.session.user.id,email:OSF.session.user.email,photo_path:path,updated_at:new Date().toISOString()});
+  }catch(e){console.warn('photo sync',e);}
+}
+async function renderActivity(){
+  const w=$('actWrap');if(!w)return;
+  w.innerHTML='<div class="pcard"><h2>Activity</h2><div class="sub">When a college coach views your profile, adds you to a watchlist, or messages you, it shows up here.</div><div id="actList" class="sub" style="margin-top:12px">Checking…</div></div>';
+  const list=$('actList');
+  try{
+    if(!window.OSF||!OSF.session||!OSF.db)throw 0;
+    const {data,error}=await OSF.db.from('profile_views').select('viewer_label,created_at')
+      .eq('athlete_id',OSF.session.user.id).order('created_at',{ascending:false}).limit(50);
+    if(error)throw error;
+    if(!data||!data.length){
+      list.innerHTML=(PROFILE&&PROFILE.share)
+        ?'No coach views yet. Keep reaching out — every email you send from My List points a coach right back here.'
+        :'Coach visibility is off. Check "Share this profile with college coaches" in step 1 so coaches can find you — you\'ll see every view here.';
+      return;
+    }
+    const ago=ts=>{const m=Math.floor((Date.now()-new Date(ts))/60000);
+      if(m<1)return 'just now';if(m<60)return m+' min ago';
+      const h=Math.floor(m/60);if(h<24)return h+(h===1?' hour ago':' hours ago');
+      const d2=Math.floor(h/24);return d2+(d2===1?' day ago':' days ago');};
+    const items=data.map(v=>({t:v.created_at,html:'<b>'+esc(v.viewer_label||'A college coach')+'</b>'+(/ (viewed|added|sent) /.test(v.viewer_label||'')?'':' viewed your profile')}));
+    let msgs=[];try{const r=await OSF.db.from('coach_messages').select('id,coach_label,coach_email,body,created_at,read_at').eq('athlete_id',OSF.session.user.id).order('created_at',{ascending:false}).limit(50);msgs=r.data||[];}catch(e){}
+    msgs.forEach(m=>items.push({t:m.created_at,html:'<b>'+esc(m.coach_label)+'</b> wrote:<div style="background:#fffaf0;border:1px solid #f3e4b8;border-radius:10px;padding:10px 12px;margin:6px 0;white-space:pre-wrap">'+esc(m.body)+'</div><a href="mailto:'+esc(m.coach_email)+'?subject='+encodeURIComponent('Re: Academic Athletes profile')+'" style="font-weight:700;color:var(--navy)">Reply to '+esc(m.coach_email)+'</a>'}));
+    items.sort((a,b)=>new Date(b.t)-new Date(a.t));
+    list.innerHTML='<ul class="why" style="margin-top:0">'+items.map(x=>'<li>'+x.html+' · '+ago(x.t)+'</li>').join('')+'</ul>';
+    try{const unread=msgs.filter(m=>!m.read_at).map(m=>m.id);if(unread.length)await OSF.db.from('coach_messages').update({read_at:new Date().toISOString()}).in('id',unread);}catch(e){}
+    try{localStorage.setItem('aa_act_seen',data[0].created_at);}catch(e){}
+    const dot=$('actDot');if(dot)dot.classList.remove('on');
+  }catch(e){
+    if(list)list.textContent='Activity will appear here once you\'re signed in.';
+  }
+}
+async function checkActivityDot(){
+  try{
+    if(!window.OSF||!OSF.session||!OSF.db)return;
+    const {data}=await OSF.db.from('profile_views').select('created_at')
+      .eq('athlete_id',OSF.session.user.id).order('created_at',{ascending:false}).limit(1);
+    if(data&&data.length){
+      let seen=null;try{seen=localStorage.getItem('aa_act_seen');}catch(e){}
+      if(!seen||new Date(data[0].created_at)>new Date(seen)){const dot=$('actDot');if(dot)dot.classList.add('on');}
+    }
+  }catch(e){}
+}
+
+// ---- My Player: the shareable recruiting card ----
+// One graphic a coach can read in ten seconds: photo, numbers, grades, film,
+// upcoming games. Downloads as a 1080x1350 PNG (Instagram portrait) with the
+// Academic Athletes brand on it. Photo stays on this device only.
+function loadPhoto(){try{return localStorage.getItem('aa_photo')||null}catch(e){return null}}
+function savePhoto(uri){try{if(uri)localStorage.setItem('aa_photo',uri);else localStorage.removeItem('aa_photo')}catch(e){alert('That photo is too large to save on this device. Try a smaller image.')}}
+function renderPlayer(){
+  const w=$('playerWrap');if(!w)return;
+  if(!PROFILE){
+    w.innerHTML='<div class="pcard" style="text-align:center"><h2>Start with your profile</h2><div class="sub">Your player card builds itself from the profile you fill out in step 1.</div><button class="go" id="plGoProf">Set up my profile</button></div>';
+    $('plGoProf').addEventListener('click',()=>{goTab('prof');profileForm();});
+    return;
+  }
+  const p=PROFILE;
+  w.innerHTML=`
+  <div class="pcard">
+    <h2>${esc(p.name)}'s player card</h2>
+    <div class="sub">Everything a coach needs in one clean graphic: your numbers, your grades, your film. Download it, post it, send it with every email.</div>
+    <div class="pgrid">
+      <div class="full"><label>Photo — headshot or game action</label><input type="file" id="plPhoto" accept="image/*">
+        ${loadPhoto()?'<div style="font-size:11.5px;color:var(--ink2);margin-top:4px">Photo saved on this device. Upload again to replace it.</div>':''}</div>
+      <div><label>High school</label><input id="plHs" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:'Manrope',sans-serif" value="${esc(p.hs||'')}" placeholder="e.g. Mater Dei HS"></div>
+      <div><label>Hometown</label><input id="plTown" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:'Manrope',sans-serif" value="${esc(p.town||'')}" placeholder="City, ST"></div>
+      <div class="full"><label>Club / AAU team</label><input id="plClub" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:'Manrope',sans-serif" value="${esc(p.club||'')}" placeholder="e.g. Oakland Soldiers 17U"></div>
+      <div class="full"><label>Upcoming games and tournaments (coaches use these to come watch)</label>
+        <div id="plEvs">${[0,1,2].map(i=>{const e=(p.evs||[])[i]||{};return '<div style="display:grid;grid-template-columns:2fr 1fr 1fr 2fr;gap:8px;margin-bottom:8px"><input data-ev="'+i+'" data-k="n" style=\"width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:Manrope,sans-serif\" value="'+esc(e.n||'')+'" placeholder="Tournament / opponent"><input data-ev="'+i+'" data-k="d" type="date" style=\"width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:Manrope,sans-serif\" value="'+esc(e.d||'')+'"><input data-ev="'+i+'" data-k="t" type="time" style=\"width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:Manrope,sans-serif\" value="'+esc(e.t||'')+'"><input data-ev="'+i+'" data-k="l" style=\"width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:Manrope,sans-serif\" value="'+esc(e.l||'')+'" placeholder="Gym, City"></div>';}).join('')}</div></div>
+    </div>
+    <div style="display:flex;gap:10px;margin:14px 0;flex-wrap:wrap">
+      <button class="go" id="plPng" style="margin-top:0">Download my card</button>
+      <button class="go" id="plPrint" style="margin-top:0;background:#fff;color:var(--navy);border:1.5px solid var(--line)">Print / save as PDF</button>
+    </div>
+    <div id="plShare"></div>
+    <canvas id="plCanvas" width="1080" height="1350" style="width:100%;max-width:432px;display:block;border-radius:12px;box-shadow:0 10px 30px rgba(15,25,50,.18)"></canvas>
+  </div>`;
+  const redraw=()=>{try{drawPlayerCard($('plCanvas'),PROFILE,loadPhoto());}catch(e){console.error('playercard',e);}};
+  $('plPhoto').addEventListener('change',ev=>{
+    const f=ev.target.files&&ev.target.files[0];if(!f)return;
+    const img=new Image();
+    img.onload=()=>{
+      const mx=1000,sc=Math.min(1,mx/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      savePhoto(c.toDataURL('image/jpeg',0.85));
+      URL.revokeObjectURL(img.src);
+      redraw();
+      try{uploadPhotoUp(c);}catch(e){}
+    };
+    img.onerror=()=>{alert('Could not read that image. Try a JPG or PNG.');URL.revokeObjectURL(img.src);};
+    img.src=URL.createObjectURL(f);
+  });
+  const syncEv=()=>{
+    PROFILE.hs=$('plHs').value.trim();PROFILE.town=$('plTown').value.trim();PROFILE.club=$('plClub').value.trim();
+    const evs=[0,1,2].map(i=>{const g=k=>(document.querySelector('[data-ev="'+i+'"][data-k="'+k+'"]')||{}).value||'';return {n:g('n').trim(),d:g('d'),t:g('t'),l:g('l').trim()};}).filter(e=>e.n||e.d||e.l);
+    PROFILE.evs=evs;
+    const fd=d=>{if(!d)return '';const a=d.split('-');return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+a[1]-1]+' '+(+a[2]);};
+    const ft=s=>{if(!s)return '';const a=s.split(':');let h=+a[0];const mi=+a[1]||0;const ap=h>=12?'PM':'AM';h=h%12||12;return h+(mi?':'+String(mi).padStart(2,'0'):'')+' '+ap;};
+    PROFILE.events=evs.map(e=>[e.n,[fd(e.d),ft(e.t)].filter(Boolean).join(' '),e.l].filter(Boolean).join(' · ')).join('\n');
+    saveProfile(PROFILE);clearTimeout(renderPlayer.t);renderPlayer.t=setTimeout(redraw,350);
+  };
+  ['plHs','plTown','plClub'].forEach(id=>$(id).addEventListener('input',syncEv));
+  document.querySelectorAll('#plEvs input').forEach(el=>el.addEventListener('input',syncEv));
+  $('plPng').addEventListener('click',()=>{
+    const a=document.createElement('a');
+    a.download=(p.name||'player').replace(/[^A-Za-z0-9]+/g,'_')+'_AcademicAthletes.png';
+    a.href=$('plCanvas').toDataURL('image/png');a.click();
+  });
+  $('plPrint').addEventListener('click',()=>{
+    const win=window.open('','_blank');
+    if(!win){alert('Allow pop-ups on this site to print your card.');return;}
+    win.document.write('<html><head><title>'+esc(p.name)+' · Academic Athletes</title></head><body style="margin:0;display:flex;justify-content:center;background:#fff"><img src="'+$('plCanvas').toDataURL('image/png')+'" style="max-width:100%;max-height:100vh"></body></html>');
+    win.document.close();win.focus();setTimeout(()=>{try{win.print();}catch(e){}},350);
+  });
+  redraw();
+  try{renderShareUI();}catch(e){console.warn('share ui',e);}
+}
+async function renderShareUI(){
+  const box=$('plShare');if(!box)return;
+  const p=PROFILE;
+  if(!window.OSF||!OSF.session||!OSF.db){box.innerHTML='';return;}
+  if(!p||!p.share){
+    box.innerHTML='<div class="contact"><b>Your shareable profile page:</b> turn on "Share this profile with college coaches" in step 1 and you get a link any coach can open - no login needed. You get notified every time it is opened.</div>';
+    return;
+  }
+  let tok=null;
+  try{
+    const {data}=await OSF.db.from('athlete_profiles').select('share_token').eq('user_id',OSF.session.user.id).maybeSingle();
+    tok=data&&data.share_token;
+    if(!tok){
+      tok=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+      const {error}=await OSF.db.from('athlete_profiles').upsert({user_id:OSF.session.user.id,email:OSF.session.user.email,share_token:tok});
+      if(error)throw error;
+    }
+  }catch(e){console.warn('share token',e);box.innerHTML='';return;}
+  const url=location.origin+'/p.html?t='+tok;
+  PROFILE.shareUrl=url;saveProfile(PROFILE);
+  box.innerHTML='<div class="contact"><b>Your profile page - send this to any coach:</b>'
+    +'<span style="word-break:break-all">'+esc(url)+'</span>'
+    +'<br><button class="addbtn" style="width:auto;padding:7px 14px" id="plCopy">Copy link</button> '
+    +'<a class="addbtn" style="width:auto;padding:7px 14px;display:inline-block;text-decoration:none" href="'+esc(url)+'" target="_blank" rel="noopener">Preview</a>'
+    +'<br><span style="color:var(--ink2);font-size:12px">No login needed to view. It goes into every coach email you draft, and you get notified each time it is opened.</span></div>';
+  $('plCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url);$('plCopy').textContent='Copied \u2713';setTimeout(()=>$('plCopy').textContent='Copy link',1400);}catch(e){}});
+}
+function drawPlayerCard(cv,p,photo){
+  const x=cv.getContext&&cv.getContext('2d');if(!x)return;
+  const W=1080,H=1350;
+  const NAVY='#101d36',NAVY2='#0a1424',GOLD='#c9a227',CREAM='#f5f1e6',DIM='#8b93a5';
+  const AF=(s,w)=>(w||800)+' '+s+'px Archivo, "Arial Black", sans-serif';
+  const MF=(s,w)=>(w||600)+' '+s+'px Manrope, Arial, sans-serif';
+  const rr=(a,b,ww,hh,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,ww,hh,r);else x.rect(a,b,ww,hh);};
+  const draw=()=>{
+    // ground
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,NAVY);g.addColorStop(1,NAVY2);
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.fillStyle=GOLD;x.fillRect(0,0,W,10);
+    // brand
+    x.textBaseline='alphabetic';
+    x.fillStyle=CREAM;x.font=AF(30);try{x.letterSpacing='6px';}catch(e){}
+    x.fillText('ACADEMIC ATHLETES',60,78);
+    try{x.letterSpacing='2px';}catch(e){}
+    x.fillStyle=DIM;x.font=MF(17,700);x.fillText('RECRUITING PROFILE · CLASS OF '+(p.year||''),60,108);
+    try{x.letterSpacing='0px';}catch(e){}
+    // photo panel
+    const px=60,py=140,pw=430,ph=520;
+    rr(px,py,pw,ph,18);x.save();x.clip();
+    if(photo&&drawPlayerCard.img&&drawPlayerCard.key===photo){
+      const im=drawPlayerCard.img,sc=Math.max(pw/im.width,ph/im.height);
+      const dw=im.width*sc,dh=im.height*sc;
+      x.drawImage(im,px+(pw-dw)/2,py+(ph-dh)/2,dw,dh);
+    }else{
+      x.fillStyle='#1a2a4a';x.fillRect(px,py,pw,ph);
+      x.fillStyle=GOLD;x.font=AF(150);x.textAlign='center';
+      x.fillText(((p.first||' ')[0]+(p.last||' ')[0]).toUpperCase(),px+pw/2,py+ph/2+52);
+      x.textAlign='left';
+      x.fillStyle=DIM;x.font=MF(16,600);x.textAlign='center';
+      x.fillText('Add a photo in step 5',px+pw/2,py+ph-36);x.textAlign='left';
+    }
+    x.restore();
+    x.strokeStyle=GOLD;x.lineWidth=3;rr(px,py,pw,ph,18);x.stroke();
+    // name + meta
+    const nx=530;let ny=210;
+    x.fillStyle='#fff';
+    const fit=(t,mx,sz)=>{let s=sz;x.font=AF(s);while(x.measureText(t).width>mx&&s>34){s-=4;x.font=AF(s);}return s;};
+    fit((p.first||'').toUpperCase(),490,74);x.fillText((p.first||'').toUpperCase(),nx,ny);
+    ny+=84;fit((p.last||'').toUpperCase(),490,74);x.fillStyle=GOLD;x.fillText((p.last||'').toUpperCase(),nx,ny);
+    ny+=56;
+    const posName={g:'GUARD',f:'FORWARD / WING',c:'CENTER'}[p.pos]||'';
+    const hgt=p.hIn?Math.floor(p.hIn/12)+"'"+(p.hIn%12)+'"':null;
+    x.fillStyle=CREAM;x.font=MF(27,800);
+    x.fillText([hgt,posName].filter(Boolean).join('  ·  '),nx,ny);
+    ny+=42;x.fillStyle=DIM;x.font=MF(21,600);
+    if(p.st||p.clsLabel)x.fillText([p.st,p.clsLabel].filter(Boolean).join(' · '),nx,ny),ny+=34;
+    if(p.hs||p.town)x.fillText([p.hs,p.town].filter(Boolean).join(' · '),nx,ny),ny+=34;
+    if(p.club)x.fillText('Club: '+p.club,nx,ny),ny+=34;
+    if(p.recW!=null&&p.recL!=null)x.fillText('Team last season: '+p.recW+'–'+p.recL+(p.starter!==false?' · Starter':''),nx,ny),ny+=34;
+    const HON=['','All-league / all-conference','All-county / all-district','All-state or better'][+p.honors||0];
+    const CIR=['','National circuit','Shoe circuit (EYBL / 3SSB / UA)'][+p.circuit||0];
+    if(HON)x.fillText(HON,nx,ny),ny+=34;
+    if(CIR)x.fillText(CIR,nx,ny),ny+=34;
+    // stat band
+    const sy=690,bw=310,gap=25;
+    [['PPG',p.ppg],['RPG',p.rpg],['APG',p.apg]].forEach(([l,v],i)=>{
+      const bx=60+i*(bw+gap);
+      x.fillStyle='rgba(201,162,39,.12)';rr(bx,sy,bw,150,14);x.fill();
+      x.strokeStyle='rgba(201,162,39,.5)';x.lineWidth=2;rr(bx,sy,bw,150,14);x.stroke();
+      x.fillStyle='#fff';x.font=AF(62);x.textAlign='center';
+      x.fillText(v==null?'—':String(v),bx+bw/2,sy+88);
+      x.fillStyle=GOLD;x.font=MF(18,800);x.fillText(l,bx+bw/2,sy+126);x.textAlign='left';
+    });
+    // academics band
+    const ay=878;
+    x.fillStyle=CREAM;rr(60,ay,960,120,14);x.fill();
+    const acads=[['GPA',p.gpa],['WEIGHTED',p.gpaW],['SAT',p.sat],['ACT',p.act]].filter(a=>a[1]!=null);
+    const aw=960/(acads.length||1);
+    acads.forEach(([l,v],i)=>{
+      x.fillStyle=NAVY;x.font=AF(44);x.textAlign='center';
+      x.fillText(String(v),60+aw*i+aw/2,ay+62);
+      x.fillStyle='#6b6f7a';x.font=MF(16,800);x.fillText(l,60+aw*i+aw/2,ay+96);
+    });
+    x.textAlign='left';
+    if(p.major){x.fillStyle=DIM;x.font=MF(19,700);x.fillText('Intended major: '+p.major,60,ay+152);}
+    // film + upcoming
+    let fy=ay+(p.major?190:164);
+    if(p.film){
+      x.fillStyle=GOLD;x.font=MF(21,800);x.fillText('▶ FILM',60,fy);
+      x.fillStyle='#fff';x.font=MF(21,600);
+      let fl=String(p.film);if(x.measureText(fl).width>820)while(x.measureText(fl+'…').width>820)fl=fl.slice(0,-1);
+      x.fillText(fl.length<String(p.film).length?fl+'…':fl,160,fy);fy+=44;
+    }
+    // never let the schedule run into the footer: cap lines to the room that's left
+    const room=Math.max(0,Math.floor((H-116-fy-36)/34));
+    const evs=String(p.events||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,Math.min(4,room));
+    if(evs.length){
+      x.fillStyle=GOLD;x.font=MF(36,800);x.fillText('UPCOMING GAMES & TOURNAMENTS',60,fy);fy+=50;
+      x.fillStyle=CREAM;x.font=MF(28,600);
+      evs.forEach(e2=>{let t=e2;while(x.measureText(t).width>920)t=t.slice(0,-1);x.fillText(t,60,fy);fy+=34;});
+    }
+    // footer
+    x.fillStyle=GOLD;x.fillRect(0,H-86,W,3);
+    x.fillStyle=CREAM;x.font=AF(22);x.fillText('ACADEMICATHLETES.COM',60,H-34);
+    x.fillStyle=DIM;x.font=MF(15,700);x.textAlign='right';
+    x.fillText('RECRUITING PROFILE',W-60,H-34);x.textAlign='left';
+  };
+  const go=()=>{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw).catch(draw);else draw();};
+  if(photo&&drawPlayerCard.key!==photo){
+    const im=new Image();im.onload=()=>{drawPlayerCard.img=im;drawPlayerCard.key=photo;go();};im.onerror=go;im.src=photo;
+  }else go();
+}
+
+function exploreCard(d,yr){
+  const o=d.openings[yr];
+  const line=(d.dataStatus==='unavailable'||!o)?'Roster not verified.':
+    String(o.floor??o.total??0)+' graduating '+yr+' openings · G '+(o.g??0)+' / F '+(o.f??0)+' / C '+(o.c??0);
+  const cc=COACHES[d.id]||[];
+  const qLink=QLINKS[d.id]||('https://www.google.com/search?q='+encodeURIComponent('"'+d.name+'" men\'s basketball recruiting questionnaire'));
+  const tier=PROFILE?tierOf(d,PROFILE):null;
+  const progs=PROGRAMS[d.id]||[];
+  return `<div class="school"><h3>${window.schoolLogo?schoolLogo(d):''}${esc(d.name)}</h3>
+  <div class="meta">${esc(d.division)} · ${esc(d.conference||'')} · ${esc(d.location||'')}</div>
+  ${tier!=null?'<span class="chip '+TIERS[tier][2]+'">'+TIERS[tier][0]+'</span>':''}
+  ${progs.slice(0,2).map(g=>'<span class="chip c-dim">'+esc(g.field)+'</span>').join('')}
+  <ul class="why"><li>${esc(line)}</li></ul>
+  <div class="contact"><b>Reach out:</b>
+    ${coachLines(cc,2)}
+    <br><a href="${esc(qLink)}" target="_blank" rel="noopener">${QLINKS[d.id]?'Their recruiting questionnaire':'Find their recruiting questionnaire'}</a>
+  </div>
+  <div class="kv"><b>Admit:</b> ${esc(d.admitRate||'n/a')} &nbsp; <b>Tests:</b> ${esc((d.testRange||'n/a').split(';')[0])}<br><b>Aid:</b> ${esc(d.aid||'n/a')}</div>
+  <button class="addbtn" data-add="${d.id}">${inList(d.id)?'✓ On my list':'+ Add to my list'}</button></div>`;
+}
+
+function renderEx(){
+  // the profile drives the starting filters: Johnny (2028 guard) opens Explore
+  // already looking at 2028 guard openings. Manual changes stick after that.
+  if(!renderEx.prefilled&&PROFILE){
+    renderEx.prefilled=true;
+    if(PROFILE.year)$('eYear').value=PROFILE.year;
+    if(PROFILE.pos)$('ePos').value=PROFILE.pos;
+  }
+  const q=($('eQ').value||'').toLowerCase(),div=$('eDiv').value,conf=$('eConf').value,maj=$('eMaj').value;
+  const yr=$('eYear').value,pos=$('ePos').value,st=$('eSt').value,onlyOpen=$('eOpen').value;
+  const maxA=parseFloat($('eAdmit').value)||null;
+  let list=OSF.DATA.filter(d=>{
+    if(q&&!d.name.toLowerCase().includes(q))return false;
+    if(div&&d.division!==div)return false;
+    if(conf&&d.conference!==conf)return false;
+    if(st&&d.region!==st)return false;
+    if(maxA&&!(d.admitPct&&d.admitPct<=maxA))return false;
+    if(maj){
+      const pr=PROGRAMS[d.id]||[];
+      if(maj.startsWith('v:')){if(!(MAJORS[d.id]||[]).includes(maj.slice(2)))return false;}
+      else if(maj==='cs'){if(!pr.some(x=>/computer/i.test(x.program)))return false;}
+      else if(!pr.some(x=>x.field===maj))return false;
+    }
+    if(onlyOpen||pos){
+      const o=d.openings[yr];if(!o||d.dataStatus==='unavailable')return false;
+      if((pos?(o[pos]||0):(o.floor??o.total??0))<=0)return false;
+    }
+    return true;
+  });
+  list.sort((a,b)=>prestige(b)-prestige(a));
+  $('exCount').textContent=list.length+' programs, ordered by prestige';
+  $('exGrid').innerHTML=list.slice(0,120).map(d=>exploreCard(d,yr)).join('')||'<div class="empty">Nothing matches.</div>';
+}
+function refreshConfs(){
+  const div=$('eDiv').value;
+  const confs=[...new Set(OSF.DATA.filter(d=>!div||d.division===div).map(d=>d.conference).filter(Boolean))].sort();
+  const cur=$('eConf').value;
+  $('eConf').innerHTML='<option value="">All</option>'+confs.map(c=>'<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
+}
+$('eDiv').addEventListener('input',refreshConfs);
+['eQ','eYear','ePos','eDiv','eConf','eSt','eMaj','eAdmit','eOpen'].forEach(id=>$(id).addEventListener('input',renderEx));
+
+// ---- Free preview: a real taste, then the door ----
+const SAMPLE=[
+ {name:'Harvard University',division:'NCAA D1',conference:'Ivy League',location:'Cambridge, MA',admitRate:'~3%',openings:{g:2,f:2,floor:4},note:'from the published 2025-26 roster'},
+ {name:'Princeton University',division:'NCAA D1',conference:'Ivy League',location:'Princeton, NJ',admitRate:'~4%',openings:{g:3,f:2,floor:5},note:'from the published 2025-26 roster'},
+ {name:'MIT',division:'NCAA D3',conference:'NEWMAC',location:'Cambridge, MA',admitRate:'~4-5%',openings:{g:6,f:1,c:2,floor:9},note:'from the published 2025-26 roster'},
+ {name:'New York University',division:'NCAA D3',conference:'UAA',location:'New York, NY',admitRate:'~9%',openings:{g:2,c:1,floor:3},note:'from the published 2025-26 roster'},
+ {name:'Johns Hopkins University',division:'NCAA D3',conference:'Centennial',location:'Baltimore, MD',admitRate:'~6%',openings:{g:3,f:1,floor:4},note:'from the published roster'},
+ {name:'Claremont-Mudd-Scripps',division:'NCAA D3',conference:'SCIAC',location:'Claremont, CA',admitRate:'~11-13%',openings:{g:2,f:2,c:1,floor:5},note:'from the published roster'},
+ {name:'Amherst College',division:'NCAA D3',conference:'NESCAC',location:'Amherst, MA',admitRate:'~9%',openings:{g:3,f:1,floor:4},note:'from the published roster'},
+ {name:'Tufts University',division:'NCAA D3',conference:'NESCAC',location:'Medford, MA',admitRate:'~10%',openings:{g:4,floor:4},note:'from the published roster'},
+];
+function pvCard(d,blur){
+ const o=d.openings||{};
+ const pos=[o.g?o.g+' G':null,o.f?o.f+' F':null,o.c?o.c+' C':null].filter(Boolean).join(' / ');
+ return `<div class="school${blur?'':''}"><h3>${window.schoolLogo?schoolLogo(d):''}${esc(d.name)}</h3>
+  <div class="meta">${esc(d.division)} \u00b7 ${esc(d.conference)} \u00b7 ${esc(d.location)}</div>
+  <ul class="why"><li><b>${o.floor}</b> graduating 2027 opening${o.floor===1?'':'s'}${pos?' \u00b7 '+pos:''}</li>
+  <li>${esc(d.note)}</li></ul>
+  <div class="kv"><b>Admit:</b> ${esc(d.admitRate)}</div></div>`;
+}
+function renderPreview(){
+ window.__PV=true;
+ $('loading').style.display='none';
+ let pv=document.getElementById('preview');
+ if(!pv){pv=document.createElement('div');pv.id='preview';$('app').parentNode.insertBefore(pv,$('app'));}
+ pv.innerHTML=`
+ <div style="background:var(--navy2);color:#fff;padding:54px 22px 46px;text-align:center;border-radius:16px">
+  <h1 style="font-family:'Archivo';font-weight:800;font-size:clamp(30px,5vw,42px);line-height:1.12;margin:0 auto;max-width:760px">Where ambition becomes admission.</h1>
+  <p style="margin:16px auto 0;font-size:16.5px;line-height:1.6;color:#cfd6e4;max-width:640px">We read the published roster of every NCAA men's basketball program in the country and count the spots that actually open. Then we match them to your athlete's grades, scores, and game.</p>
+  <div style="margin-top:26px;display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap">
+   <button onclick="document.getElementById('pvSample').scrollIntoView({behavior:'smooth'})" style="background:var(--gold);color:var(--navy2);font-family:'Archivo';font-weight:800;font-size:15px;border:0;border-radius:10px;padding:14px 26px;cursor:pointer">See the live sample</button>
+   <span class="ghostlink" onclick="window.location.href='auth.html'" style="color:#cfd6e4;cursor:pointer;text-decoration:underline">Already a member? Sign in</span>
+  </div>
+ </div>
+ <div style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 18px;display:flex;justify-content:center;gap:clamp(28px,6vw,64px);flex-wrap:wrap;text-align:center;margin:12px 0 18px">
+  ${[['2,000+','Athletes placed'],['$820M','Scholarships generated'],['1,071','Programs tracked'],['4,500+','Coach contacts']].map(([n,l])=>'<div><div style="font-family:\'Archivo\';font-weight:800;font-size:28px;color:var(--navy)">'+n+'</div><div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)">'+l+'</div></div>').join('')}
+ </div>
+ <div class="pv-hero" id="pvSample">
+  <span class="pv-badge">Live sample \u00b7 Open Spots Finder</span>
+  <h1>Where will the roster spots actually be in 2027?</h1>
+  <p>We read the published roster of every NCAA men's basketball program in the country and counted the players who graduate out.
+   <b>1,071 programs. 4,500+ coach contacts. Exact openings by position.</b> Here is a taste, straight from the database.</p>
+ </div>
+ <div class="grid">${SAMPLE.slice(0,4).map(d=>pvCard(d)).join('')}</div>
+ <div class="pv-lockwrap">
+  <div class="grid pv-blur" aria-hidden="true">${SAMPLE.concat(SAMPLE).slice(0,9).map(d=>pvCard(d,true)).join('')}</div>
+  <div class="pv-fade"></div>
+  <div class="pv-cta">
+   <div class="lock">\ud83d\udd12</div>
+   <h2>1,063 more programs behind this door</h2>
+   <p>Your athlete's personal board: every program in the country graded against their grades, scores, position, and major
+    \u2014 ranked Likely / Target / Reach / High reach \u2014 with coach emails and recruiting questionnaire links on every card.</p>
+   <div class="price">$24<span> /month \u00b7 or $240/year</span></div>
+   <button onclick="window.location.href='auth.html'">Unlock the full database</button>
+   <span class="ghostlink" onclick="window.location.href='auth.html'">Already a member? Sign in</span>
+  </div>
+ </div>
+ <div class="foot">Openings counted from published rosters and public admissions data. Not commitments by any school.<br>
+  \u00a9 2026 Austin Brinker \u00b7 Built for Academic Athletes</div>`;
+ window.scrollTo({top:0});
+}
+$('soBtn').addEventListener('click',async()=>{await OSF.signOut();window.location.href='auth.html';});
+const LOAD_PHRASES=['Syncing 1,071 published rosters…','Counting the graduating spots at your position…',
+  'Cross-checking admissions and aid data…','Pulling coach contacts out of the vault…',
+  'Grading every program against your game…','Building your board…'];
+function showLoading(){
+  if(showLoading.timer)clearInterval(showLoading.timer);
+  const l=$('loading');
+  l.innerHTML=`<div style="max-width:420px;margin:70px auto;text-align:center">
+    <div style="font-family:'Archivo';font-weight:800;font-size:19px;color:var(--navy)">Opening your board</div>
+    <div id="ldp" style="margin-top:14px;color:var(--ink2);font-size:14.5px;min-height:22px;transition:opacity .35s">${LOAD_PHRASES[0]}</div>
+    <div style="margin:22px auto 0;height:4px;width:220px;background:#eeece5;border-radius:99px;overflow:hidden">
+      <div id="ldbar" style="height:100%;width:12%;background:var(--gold);border-radius:99px;transition:width 1.6s ease"></div></div></div>`;
+  l.style.display='block';
+  let i=0;const el=document.getElementById('ldp'),bar=document.getElementById('ldbar');
+  showLoading.timer=setInterval(()=>{i++;
+    el.style.opacity=0;
+    setTimeout(()=>{el.textContent=LOAD_PHRASES[i%LOAD_PHRASES.length];el.style.opacity=1;},350);
+    if(bar)bar.style.width=Math.min(92,12+i*16)+'%';
+  },1800);
+}
+function hideLoading(){if(showLoading.timer)clearInterval(showLoading.timer);$('loading').style.display='none';}
+const SNAP_KEY='osf_snap_v1';
+function readSnap(){try{const s=JSON.parse(localStorage.getItem(SNAP_KEY));
+  if(s&&s.at&&Date.now()-s.at<86400000&&Array.isArray(s.data)&&s.data.length>900)return s.data;}catch(e){}return null;}
+function saveSnap(){try{localStorage.setItem(SNAP_KEY,JSON.stringify({at:Date.now(),data:OSF.DATA}));}catch(e){}}
+function showRetry(){
+  if(showLoading.timer)clearInterval(showLoading.timer);
+  const l=$('loading');
+  l.innerHTML=`<div style="max-width:420px;margin:70px auto;text-align:center">
+    <div style="font-family:'Archivo';font-weight:800;font-size:19px;color:var(--navy)">Connection hiccup</div>
+    <div style="margin-top:10px;color:var(--ink2);font-size:14px">Your board could not load.</div>
+    <button class="go" onclick="location.reload()" style="margin-top:14px">Try again</button></div>`;
+  l.style.display='block';
+}
+async function enterApp(){
+    // enters once; on failure the member gets a retry screen, NEVER the paywall
+    if(enterApp.done||enterApp.busy)return; enterApp.busy=true;
+    try{
+    window.__PV=false;
+    const pv=document.getElementById('preview'); if(pv)pv.remove();
+    if(!OSF.DATA.length){
+      // repeat visits: render instantly from the on-device snapshot, refresh silently
+      const snap=readSnap();
+      if(snap){OSF.DATA=snap;
+        OSF.loadSchools().then(()=>{saveSnap();try{renderBoard();renderList();renderEx();}catch(e){}}).catch(()=>{});
+      }else{
+        showLoading();
+        await OSF.loadSchools();
+        saveSnap();
+        hideLoading();
+      }
+    }
+    // the board renders NOW; coach contacts, majors and questionnaire links
+    // stream in behind it and the page re-renders when they land
+    loadProfile();loadList();
+    hideLoading();$('app').style.display='block';
+    try{renderBoard();}catch(e){console.error(e);}
+    try{renderList();}catch(e){console.error(e);}
+    try{renderEx();}catch(e){console.error(e);}
+    if(!PROFILE){goTab('prof');profileForm();}
+    try{
+      const {data}=await OSF.db.from('programs').select('school_id,field,program,scott_fit');
+      (data||[]).forEach(r=>{if(r.school_id)(PROGRAMS[r.school_id]=PROGRAMS[r.school_id]||[]).push(r);});
+    }catch(e){}
+    const sts=[...new Set(OSF.DATA.map(d=>d.region).filter(Boolean))].sort();
+    sts.forEach(s=>{const o=document.createElement('option');o.value=o.textContent=s;$('eSt').appendChild(o);});
+    const confs=[...new Set(OSF.DATA.map(d=>d.conference).filter(Boolean))].sort();
+    confs.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('eConf').appendChild(o);});
+    try{
+      const {data:ql}=await OSF.db.from('q_links').select('school_id,url');
+      (ql||[]).forEach(r=>{if(r.school_id&&r.url&&/^https?:\/\//i.test(r.url))QLINKS[r.school_id]=r.url;});
+    }catch(e){}
+    try{
+      const {data:ev}=await OSF.db.from('events').select('name,date_text,location,url,note').eq('endorsed',true).order('id');
+      EVENTS=ev||[];
+    }catch(e){}
+    try{
+      // 4,000+ contact rows: Supabase caps a plain select at 1,000, so page through.
+      for(let from=0;;from+=1000){
+        const {data:cc,error}=await OSF.db.from('coach_contacts')
+          .select('school_id,coach_name,title,email,source').range(from,from+999);
+        if(error||!cc||!cc.length)break;
+        cc.forEach(c=>{if(c.school_id)(COACHES[c.school_id]=COACHES[c.school_id]||[]).push(c);});
+        if(cc.length<1000)break;
+      }
+      Object.keys(COACHES).forEach(k=>{
+        const seen=new Set();
+        COACHES[k]=COACHES[k].filter(c=>{const e=(c.email||'').toLowerCase()||('n:'+(c.coach_name||'').toLowerCase());
+          if(!e||seen.has(e))return false;seen.add(e);return true;}).sort((a,b)=>(RANK(a)+(a.email?0:10))-(RANK(b)+(b.email?0:10)));
+      });
+    }catch(e){}
+    try{
+      for(let from=0;;from+=1000){
+        const {data:mj,error}=await OSF.db.from('school_majors').select('school_id,major').range(from,from+999);
+        if(error||!mj||!mj.length)break;
+        mj.forEach(r=>{if(r.school_id)(MAJORS[r.school_id]=MAJORS[r.school_id]||[]).push(r.major);});
+        if(mj.length<1000)break;
+      }
+    }catch(e){}
+    // enriched data has landed: refresh so coach lines and majors appear
+    try{renderBoard(false);}catch(e){console.error(e);}
+    try{renderList();}catch(e){console.error(e);}
+    try{renderEx();}catch(e){console.error(e);}
+    try{checkActivityDot();}catch(e){}
+    try{syncProfileUp();}catch(e){}
+    enterApp.done=true;
+    }catch(e){console.error('enterApp',e);showRetry();}
+    finally{enterApp.busy=false;}
+}
+(async function(){
+  // a saved auth token means this is (almost certainly) a member: show the
+  // loading screen, never the paywall tease, while the session confirms
+  const hasTok=(()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>0)return true;}}catch(e){}return false;})();
+  if(hasTok)showLoading();else renderPreview();
+  try{
+    await OSF.boot();
+    // sessions can finish restoring AFTER the first check (always true right
+    // after a Google sign-in). When that happens, enter the app immediately.
+    window.addEventListener('osf:auth',()=>{if(OSF.hasAccess)enterApp().catch(e=>console.error(e));});
+    if(OSF.hasAccess)await enterApp();
+    else if(hasTok){
+      // give the session restore 6s, then re-check access ONCE before ever
+      // showing a token-holder the paywall (transient errors get a retry screen)
+      setTimeout(async()=>{
+        if(enterApp.done)return;
+        try{await OSF.loadRole();}catch(e){}
+        if(OSF.hasAccess){enterApp().catch(e=>{console.error(e);});}
+        else{hideLoading();renderPreview();}
+      },6000);
+    }
+  }catch(e){console.error('boot',e);if(!enterApp.done){if(hasTok)showRetry();else{hideLoading();renderPreview();}}}
+})();
+})();
+</script>
+
+</body>
+</html>
