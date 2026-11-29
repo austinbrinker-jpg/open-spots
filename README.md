@@ -3,7 +3,7 @@
 A tool that reads the men's basketball roster of every NCAA D1, D2 and D3 program (1,000+ schools) and works out which programs have open roster spots for a given high-school class and position.
 
 **Live write-up:** https://austinbrinker-jpg.github.io/open-spots/
-**Live product:** https://app.academicathletes.com (click "See the live sample", no login needed)
+**Live demo:** https://app.academicathletes.com/?demo=1 (the real member app with a sample player, no login needed)
 
 Built solo by Austin Brinker for Academic Athletes Consulting LLC, Sep–Nov 2026. Shared with permission.
 

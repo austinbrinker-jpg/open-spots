@@ -300,6 +300,12 @@
 (function(){
 'use strict';
 const $=(id)=>document.getElementById(id);
+// ---- Demo mode (?demo=1): a built-in sample player on a data snapshot. ----
+// No login, nothing written to the database, coach emails masked.
+// Edits live in this tab only (sessionStorage), so a real member's saved
+// profile on the same device is never touched.
+const DEMO=/[?&]demo\b/.test(location.search);window.__DEMO=DEMO;
+const ST=(()=>{if(!DEMO)return localStorage;try{sessionStorage.setItem('_t','1');return sessionStorage;}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];}};}})();
 const esc=(s)=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const REGION={Northeast:['ME','NH','VT','MA','RI','CT','NY','NJ','PA'],
   'Mid-Atlantic':['MD','DE','DC','VA','WV'],South:['NC','SC','GA','FL','TN','KY','AL','MS','LA','AR','TX','OK'],
@@ -325,8 +331,8 @@ const RANK=(c)=>{
 const coachLines=(cc,max)=>cc.slice(0,max||3).map(c=>
   '<br>'+esc(c.coach_name||'Coaching staff')+(c.title?', '+esc(c.title):'')+
   (c.email?': <a href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>':'')).join('');
-function loadList(){try{LIST=JSON.parse(localStorage.getItem('aa_list'))||[]}catch(e){LIST=[]}}
-function saveList(){localStorage.setItem('aa_list',JSON.stringify(LIST))}
+function loadList(){try{LIST=JSON.parse(ST.getItem('aa_list'))||[]}catch(e){LIST=[]}}
+function saveList(){ST.setItem('aa_list',JSON.stringify(LIST))}
 function inList(id){return LIST.includes(id)}
 function toggleList(id){
   if(inList(id))LIST=LIST.filter(x=>x!==id);else LIST.push(id);
@@ -357,7 +363,27 @@ function coachEmail(d,coachName){
   ].filter(x=>x!==null);
   return 'mailto:'+arguments[2]+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(lines.join('\n'));
 }
+function demoModal(html){
+  let m=document.getElementById('demoModal');
+  if(!m){m=document.createElement('div');m.id='demoModal';m.style.cssText='position:fixed;inset:0;background:rgba(10,20,45,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.addEventListener('click',ev=>{if(ev.target===m||ev.target.closest('[data-close]'))m.remove();});document.body.appendChild(m);}
+  m.innerHTML='<div style="background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:20px 22px;font-size:14px;line-height:1.55">'+html+'<div style="text-align:right;margin-top:14px"><button class="go" data-close style="margin:0">Got it</button></div></div>';
+}
+function demoMailPreview(url){
+  const q=url.split('?')[1]||'';const pr=new URLSearchParams(q);
+  const to=decodeURIComponent((url.split('?')[0]||'').replace('mailto:',''));
+  demoModal('<div style="font-family:\'Archivo\';font-weight:800;font-size:17px;color:var(--navy)">Demo: this email would open in the family\'s mail app</div>'
+    +'<div style="color:var(--ink2);font-size:12.5px;margin:4px 0 12px">Members get the coach\'s real address. In the demo it\'s masked.</div>'
+    +'<div><b>To:</b> '+esc(to)+'</div>'+(pr.get('subject')?'<div><b>Subject:</b> '+esc(pr.get('subject'))+'</div>':'')
+    +(pr.get('body')?'<div style="white-space:pre-wrap;background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px">'+esc(pr.get('body'))+'</div>':''));
+}
 document.addEventListener('click',(e)=>{
+  if(DEMO){
+    const ml=e.target.closest('a[href^="mailto:"]');
+    if(ml){e.preventDefault();demoMailPreview(ml.getAttribute('href'));return;}
+    const dm=e.target.closest('[data-mail]');
+    if(dm){const d=OSF.DATA.find(x=>x.id==dm.dataset.mail);if(d)demoMailPreview(coachEmail(d,dm.dataset.coach,dm.dataset.eml));return;}
+  }
   const mb=e.target.closest('[data-mail]');
   if(mb){const d=OSF.DATA.find(x=>x.id==mb.dataset.mail);
     if(d)window.location.href=coachEmail(d,mb.dataset.coach,mb.dataset.eml);return;}
@@ -380,8 +406,8 @@ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()
   if(b.dataset.t==='act')renderActivity();
 }));
 
-function loadProfile(){try{PROFILE=JSON.parse(localStorage.getItem('aa_profile'))||null}catch(e){PROFILE=null}}
-function saveProfile(p){PROFILE=p;localStorage.setItem('aa_profile',JSON.stringify(p))}
+function loadProfile(){try{PROFILE=JSON.parse(ST.getItem('aa_profile'))||null}catch(e){PROFILE=null}}
+function saveProfile(p){PROFILE=p;ST.setItem('aa_profile',JSON.stringify(p))}
 
 function profileForm(){
   const p=PROFILE||{};
@@ -884,7 +910,8 @@ async function renderActivity(){
     try{localStorage.setItem('aa_act_seen',data[0].created_at);}catch(e){}
     const dot=$('actDot');if(dot)dot.classList.remove('on');
   }catch(e){
-    if(list)list.textContent='Activity will appear here once you\'re signed in.';
+    if(list){if(DEMO)list.innerHTML='<ul class="why" style="margin-top:0"><li><b>Assistant Coach, a NESCAC program</b> viewed your profile · 2 hours ago <i>(demo example)</i></li><li><b>Head Coach, a Centennial Conference program</b> added you to their watchlist · 1 day ago <i>(demo example)</i></li></ul><div style="margin-top:8px">For members, real coach views, watchlist adds and messages show up here, and the coach\'s name and school come with them.</div>';
+      else list.textContent='Activity will appear here once you\'re signed in.';}
   }
 }
 async function checkActivityDot(){
@@ -903,8 +930,8 @@ async function checkActivityDot(){
 // One graphic a coach can read in ten seconds: photo, numbers, grades, film,
 // upcoming games. Downloads as a 1080x1350 PNG (Instagram portrait) with the
 // Academic Athletes brand on it. Photo stays on this device only.
-function loadPhoto(){try{return localStorage.getItem('aa_photo')||null}catch(e){return null}}
-function savePhoto(uri){try{if(uri)localStorage.setItem('aa_photo',uri);else localStorage.removeItem('aa_photo')}catch(e){alert('That photo is too large to save on this device. Try a smaller image.')}}
+function loadPhoto(){try{return ST.getItem('aa_photo')||null}catch(e){return null}}
+function savePhoto(uri){try{if(uri)ST.setItem('aa_photo',uri);else ST.removeItem('aa_photo')}catch(e){alert('That photo is too large to save on this device. Try a smaller image.')}}
 function renderPlayer(){
   const w=$('playerWrap');if(!w)return;
   if(!PROFILE){
@@ -1231,7 +1258,7 @@ function renderPreview(){
   \u00a9 2026 Austin Brinker \u00b7 Built for Academic Athletes</div>`;
  window.scrollTo({top:0});
 }
-$('soBtn').addEventListener('click',async()=>{await OSF.signOut();window.location.href='auth.html';});
+$('soBtn').addEventListener('click',async()=>{if(DEMO){window.location.href='/';return;}await OSF.signOut();window.location.href='auth.html';});
 const LOAD_PHRASES=['Syncing 1,071 published rosters…','Counting the graduating spots at your position…',
   'Cross-checking admissions and aid data…','Pulling coach contacts out of the vault…',
   'Grading every program against your game…','Building your board…'];
@@ -1340,7 +1367,40 @@ async function enterApp(){
     }catch(e){console.error('enterApp',e);showRetry();}
     finally{enterApp.busy=false;}
 }
+const DEMO_PROFILE={name:'Jordan Reed',first:'Jordan',last:'Reed',year:'2027',pos:'g',gpa:3.8,gpaW:4.25,sat:1360,act:null,testDate:null,
+  rigor:'Honors / several APs',calc:true,major:'Finance / Business',eng32:false,film:null,
+  notes:'Sample player for the demo. Every field is editable in step 1.',hIn:74,ppg:16.4,rpg:4.8,apg:5.3,st:'MD',cls:3,clsLabel:'Class 3A',
+  recW:18,recL:7,starter:true,honors:1,contact:1,circuit:0,regions:['Northeast','Mid-Atlantic'],divs:['NCAA D1','NCAA D2','NCAA D3'],
+  evs:[{n:'Winter showcase',d:'2027-01-17',t:'14:00',l:'Baltimore, MD'},{n:'Spring AAU tournament',d:'2027-04-10',t:'',l:'Philadelphia, PA'}],
+  events:'Winter showcase · Jan 17 2:00 PM · Baltimore, MD\nSpring AAU tournament · Apr 10 · Philadelphia, PA',share:false};
+async function enterDemo(){
+  window.__PV=false;showLoading();
+  const r=await fetch('demo-data.json');if(!r.ok)throw new Error('demo data '+r.status);
+  const D=await r.json();
+  OSF.DATA=D.schools||[];COACHES=D.coaches||{};MAJORS=D.majors||{};QLINKS=D.qlinks||{};EVENTS=D.events||[];
+  (D.programs||[]).forEach(x=>{if(x.school_id)(PROGRAMS[x.school_id]=PROGRAMS[x.school_id]||[]).push(x);});
+  loadProfile();if(!PROFILE)saveProfile(JSON.parse(JSON.stringify(DEMO_PROFILE)));
+  loadList();if(!LIST.length){LIST=['Johns Hopkins University','Amherst College','Tufts University','Swarthmore College','Washington University in St. Louis']
+    .map(n=>(OSF.DATA.find(d=>d.name===n)||{}).id).filter(Boolean);saveList();}
+  hideLoading();
+  const bar=document.createElement('div');
+  bar.style.cssText='background:var(--gold);color:#1b1404;font-size:13.5px;line-height:1.45;padding:9px 16px;text-align:center';
+  bar.innerHTML='<b>Demo mode.</b> Sample player Jordan Reed (fictional), data snapshot from '+esc(D.asOf||'Nov 2026')+'. Edit anything in step 1 and the board rebuilds. Coach emails are masked and nothing is saved to the database.';
+  document.body.insertBefore(bar,document.body.firstChild);
+  $('soBtn').textContent='Exit demo';
+  $('app').style.display='block';
+  const sts=[...new Set(OSF.DATA.map(d=>d.region).filter(Boolean))].sort();
+  sts.forEach(x=>{const o=document.createElement('option');o.value=o.textContent=x;$('eSt').appendChild(o);});
+  const confs=[...new Set(OSF.DATA.map(d=>d.conference).filter(Boolean))].sort();
+  confs.forEach(c=>{const o=document.createElement('option');o.value=o.textContent=c;$('eConf').appendChild(o);});
+  goTab('board');
+  try{renderBoard();}catch(e){console.error(e);}
+  try{renderList();}catch(e){console.error(e);}
+  try{renderEx();}catch(e){console.error(e);}
+  enterApp.done=true;
+}
 (async function(){
+  if(DEMO){try{await enterDemo();}catch(e){console.error('demo',e);showRetry();}return;}
   // a saved auth token means this is (almost certainly) a member: show the
   // loading screen, never the paywall tease, while the session confirms
   const hasTok=(()=>{try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf('sb-')===0&&k.indexOf('-auth-token')>0)return true;}}catch(e){}return false;})();
